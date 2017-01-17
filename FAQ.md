@@ -1,0 +1,132 @@
+### Why go-pg?
+
+- No `rows.Close` to manually manage connections.
+- go-pg automatically maps rows on Go structs and slice.
+- go-pg is 2x-10x faster than GORM on querying 100 rows from table.
+
+    ```
+    BenchmarkQueryRowsGopgOptimized-4          	   10000	    122138 ns/op	   83472 B/op	     625 allocs/op
+    BenchmarkQueryRowsGopgReflect-4            	   10000	    137208 ns/op	   87488 B/op	     736 allocs/op
+    BenchmarkQueryRowsGopgORM-4                	   10000	    142029 ns/op	   87920 B/op	     741 allocs/op
+    BenchmarkQueryRowsStdlibPq-4               	   10000	    162664 ns/op	  161631 B/op	    1324 allocs/op
+    BenchmarkQueryRowsGORM-4                   	    2000	    569147 ns/op	  415272 B/op	    6966 allocs/op
+    ```
+
+- go-pg generates much more effecient queries for joins.
+
+    ##### Has one relation
+
+    ```
+    BenchmarkModelHasOneGopg-4                 	    5000	    273181 ns/op	   62692 B/op	    1080 allocs/op
+    BenchmarkModelHasOneGORM-4                 	     500	   3320562 ns/op	 1528489 B/op	   71630 allocs/op
+    ```
+
+    go-pg:
+
+    ```go
+    db.Model(&books).Column("book.*", "Author").Limit(100).Select()
+    ```
+
+    ```sql
+    SELECT "book".*, "author"."id" AS "author__id", "author"."name" AS "author__name"
+    FROM "books" AS "book"
+    LEFT JOIN "authors" AS "author" ON "author"."id" = "book"."author_id"
+    LIMIT 100
+    ```
+
+    GORM:
+
+    ```go
+    db.Preload("Author").Limit(100).Find(&books).Error
+    ```
+
+    ```sql
+    SELECT  * FROM "books"   LIMIT 100
+    SELECT  * FROM "authors"  WHERE ("id" IN ('1','2'...'100'))
+    ```
+
+    ##### Has many relation
+
+    ```
+    BenchmarkModelHasManyGopg-4                	     500	   2825899 ns/op	  311556 B/op	    5501 allocs/op
+    BenchmarkModelHasManyGORM-4                	     200	   7538012 ns/op	 3333023 B/op	   71756 allocs/op
+    ```
+
+    go-pg:
+
+    ```go
+    db.Model(&books).Column("book.*", "Translations").Limit(100).Select()
+    ```
+
+    ```sql
+    SELECT "book".* FROM "books" AS "book" LIMIT 100
+    SELECT "translation".* FROM "translations" AS "translation"
+    WHERE ("translation"."book_id") IN ((100), (101), ... (199));
+    ```
+
+    GORM:
+
+    ```go
+    db.Preload("Translations").Limit(100).Find(&books).Error
+    ```
+
+    ```sql
+    SELECT * FROM "books" LIMIT 100;
+    SELECT * FROM "translations"
+    WHERE ("book_id" IN (1, 2, ..., 100));
+    SELECT * FROM "authors" WHERE ("book_id" IN (1, 2, ..., 100));
+    ```
+
+   ##### Many to many relation
+
+    ```
+    BenchmarkModelHasMany2ManyGopg-4           	     500	   3184262 ns/op	  397883 B/op	    7523 allocs/op
+    BenchmarkModelHasMany2ManyGORM-4           	     200	   8233222 ns/op	 3686341 B/op	   77236 allocs/op
+    ```
+
+    go-pg:
+
+    ```go
+    db.Model(&books).Column("book.*", "Genres").Limit(100).Select()
+    ```
+
+    ```sql
+    SELECT "book"."id" FROM "books" AS "book" LIMIT 100;
+    SELECT * FROM "genres" AS "genre"
+    JOIN "book_genres" AS "book_genre" ON ("book_genre"."book_id") IN ((1), (2), ..., (100))
+    WHERE "genre"."id" = "book_genre"."genre_id";
+    ```
+
+    GORM:
+
+    ```go
+    db.Preload("Genres").Limit(100).Find(&books).Error
+    ```
+
+    ```sql
+    SELECT * FROM "books" LIMIT 100;
+    SELECT * FROM "genres"
+    INNER JOIN "book_genres" ON "book_genres"."genre_id" = "genres"."id"
+    WHERE ("book_genres"."book_id" IN ((1), (2), ..., (100)));
+    ```
+
+### How can I view queries this library generates?
+
+You can setup query logger like this:
+
+```go
+pg.SetQueryLogger(log.New(os.Stdout, "", log.LstdFlags))
+```
+
+Or you can configure PostgreSQL to log every query by adding following lines to your postgresql.conf (usually /etc/postgresql/9.5/main/postgresql.conf):
+
+```
+log_statement = 'all'
+log_min_duration_statement = 0
+```
+
+Then just tail the log file:
+
+```shell
+tail -f /var/log/postgresql/postgresql-9.5-main.log
+```
