@@ -15,4 +15,4 @@
   * [Has many](https://github.com/go-pg/pg/wiki/Writing-Queries#has-many)
   * [Has many to many](https://github.com/go-pg/pg/wiki/Writing-Queries#has-many-to-many)
 * [Examples](https://github.com/go-pg/pg/wiki/Examples)
-* [FAQ](#faq)
+* [FAQ](https://github.com/go-pg/pg/wiki/FAQ)
