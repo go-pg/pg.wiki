@@ -1,3 +1,3 @@
 Install:
 
-    go get gopkg.in/pg.v5
+    go get github.com/go-pg/pg
