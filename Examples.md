@@ -1,4 +1,4 @@
-Please go through [examples](http://godoc.org/gopkg.in/pg.v5#pkg-examples) to get the idea how to use this package.
+Please go through [examples](http://godoc.org/github.com/go-pg/pg#pkg-examples) to get the idea how to use this package.
 
 ## Quickstart
 
@@ -8,7 +8,7 @@ package pg_test
 import (
 	"fmt"
 
-	"gopkg.in/pg.v5"
+	"github.com/go-pg/pg"
 )
 
 type User struct {
