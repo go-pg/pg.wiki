@@ -1,3 +1,31 @@
+### How can I view queries this library generates?
+
+You can setup query logger like this:
+
+```go
+db.OnQueryProcessed(func(event *pg.QueryProcessedEvent) {
+	query, err := event.FormattedQuery()
+	if err != nil {
+		panic(err)
+	}
+
+	log.Printf("%s:%d %s %s", event.File, event.Line, time.Since(event.StartTime), query)
+})
+```
+
+Or you can configure PostgreSQL to log every query by adding following lines to your postgresql.conf (usually /etc/postgresql/9.5/main/postgresql.conf):
+
+```
+log_statement = 'all'
+log_min_duration_statement = 0
+```
+
+Then just tail the log file:
+
+```shell
+tail -f /var/log/postgresql/postgresql-9.5-main.log
+```
+
 ### Why go-pg?
 
 - No `rows.Close` to manually manage connections.
@@ -109,24 +137,3 @@
     INNER JOIN "book_genres" ON "book_genres"."genre_id" = "genres"."id"
     WHERE ("book_genres"."book_id" IN ((1), (2), ..., (100)));
     ```
-
-### How can I view queries this library generates?
-
-You can setup query logger like this:
-
-```go
-pg.SetQueryLogger(log.New(os.Stdout, "", log.LstdFlags))
-```
-
-Or you can configure PostgreSQL to log every query by adding following lines to your postgresql.conf (usually /etc/postgresql/9.5/main/postgresql.conf):
-
-```
-log_statement = 'all'
-log_min_duration_statement = 0
-```
-
-Then just tail the log file:
-
-```shell
-tail -f /var/log/postgresql/postgresql-9.5-main.log
-```
