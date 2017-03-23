@@ -9,7 +9,7 @@ db.OnQueryProcessed(func(event *pg.QueryProcessedEvent) {
 		panic(err)
 	}
 
-	log.Printf("%s:%d %s %s", event.File, event.Line, time.Since(event.StartTime), query)
+	log.Printf("%s %s", time.Since(event.StartTime), query)
 })
 ```
 
