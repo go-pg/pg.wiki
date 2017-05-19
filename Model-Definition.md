@@ -18,6 +18,8 @@ type Genre struct {
 
 	ParentId  int
 	Subgenres []Genre `pg:",fk:Parent"` // fk specifies prefix for foreign key (ParentId)
+
+        Active  bool `sql:",notnull"` // without notnull, false value will be translated to NULL
 }
 
 
