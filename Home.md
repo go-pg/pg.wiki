@@ -14,7 +14,6 @@
   * [Belongs to](https://github.com/go-pg/pg/wiki/Writing-Queries#belongs-to)
   * [Has many](https://github.com/go-pg/pg/wiki/Writing-Queries#has-many)
   * [Has many to many](https://github.com/go-pg/pg/wiki/Writing-Queries#has-many-to-many)
-* [Examples](https://github.com/go-pg/pg/wiki/Examples)
 * [FAQ](https://github.com/go-pg/pg/wiki/FAQ)
 
 Please also go through [examples](http://godoc.org/github.com/go-pg/pg#pkg-examples) to get the idea how to use this package.
