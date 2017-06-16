@@ -15,7 +15,7 @@
   * [Has many](https://github.com/go-pg/pg/wiki/Writing-Queries#has-many)
   * [Has many to many](https://github.com/go-pg/pg/wiki/Writing-Queries#has-many-to-many)
 * [FAQ](https://github.com/go-pg/pg/wiki/FAQ)
-  * [https://github.com/go-pg/pg/wiki/FAQ#why-go-pg](https://github.com/go-pg/pg/wiki/FAQ#how-can-i-viewlog-queries-this-library-generates)
-  * [https://github.com/go-pg/pg/wiki/FAQ#why-go-pg](https://github.com/go-pg/pg/wiki/FAQ#why-go-pg)
+  * [How can I view/log queries this library generates?](https://github.com/go-pg/pg/wiki/FAQ#how-can-i-viewlog-queries-this-library-generates)
+  * [Why go-pg?](https://github.com/go-pg/pg/wiki/FAQ#why-go-pg)
 
 Please also go through [examples](http://godoc.org/github.com/go-pg/pg#pkg-examples) to get the idea how to use this package.
