@@ -119,6 +119,20 @@ err := db.Model(&book).
 // WHERE (id > 100) OR (title LIKE 'my%')
 // LIMIT 1
 
+// Select book user WHERE ... AND (... OR ...)
+err := db.Model(&book).
+    Where("title LIKE ?", "my%").
+    WhereGroup(func(q *orm.Query) (*orm.Query, error) {
+        q = q.WhereOr("id = 1").
+            WhereOr("id = 2")
+    }).
+    Limit(1).
+    Select()
+// SELECT "book"."id", "book"."title", "book"."text"
+// FROM "books"
+// WHERE (title LIKE 'my%') AND (id = 1 OR id = 2)
+// LIMIT 1
+
 // Select first 20 books.
 err := db.Model(&books).Order("id ASC").Limit(20).Select()
 // SELECT "book"."id", "book"."title", "book"."text"
