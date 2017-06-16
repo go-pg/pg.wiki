@@ -280,6 +280,10 @@ err := db.Insert(&book)
 err := db.Model(&book).Returning("*").Insert()
 // INSERT INTO "books" (title, text) VALUES ('my title', 'my text') RETURNING *
 
+// Insert multiple books with single query.
+err := db.Model(&book1, &book2).Insert()
+// INSERT INTO "books" (title, text) VALUES ('title1', 'text2'), ('title2', 'text2') RETURNING *
+
 // Select existing book by name or create new book.
 err := db.Model(&book).
     Where("title = ?title").
@@ -303,15 +307,15 @@ _, err := db.Model(&book).
 ```go
 // Update all columns except primary keys.
 err := db.Update(&book)
-// UPDATE "books" SET title = 'my title', text = 'my text' WHERE id = 1
+// UPDATE books SET title = 'my title', text = 'my text' WHERE id = 1
 
 // Update only column "title".
 res, err := db.Model(&book).Set("title = ?title").Where("id = ?id").Update()
-// UPDATE "books" SET title = 'my title' WHERE id = 1
+// UPDATE books SET title = 'my title' WHERE id = 1
 
 // Update only column "title".
 res, err := db.Model(&book).Column("title").Update()
-// UPDATE "books" SET title = 'my title' WHERE id = 1
+// UPDATE books SET title = 'my title' WHERE id = 1
 
 // Upper column "title" and scan it.
 var title string
@@ -320,7 +324,13 @@ res, err := db.Model(&book).
     Where("id = ?", 1).
     Returning("title").
     Update(&title)
-// UPDATE "books" SET title = upper(title) WHERE id = 1 RETURNING title
+// UPDATE books SET title = upper(title) WHERE id = 1 RETURNING title
+
+// Update multiple books with single query.
+err := db.Model(&book1, &book2).Update()
+// UPDATE books AS book SET title = _data.title, text = _data.text
+// FROM (VALUES (1, 'title1', 'text1'), (2, 'title2', 'text2')) AS _data (id, title, text)
+// WHERE book.id = _data.id
 ```
 
 ### Delete
