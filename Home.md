@@ -1,4 +1,7 @@
-* [Installation](https://github.com/go-pg/pg/wiki/Installation)
+Install:
+
+    go get -u github.com/go-pg/pg
+
 * [Quickstart](https://github.com/go-pg/pg/wiki/Examples#quickstart)
 * [Model definition](https://github.com/go-pg/pg/wiki/Model-Definition)
 * [Model hooks](https://github.com/go-pg/pg/wiki/Model-Hooks)
