@@ -1,3 +1,0 @@
-Install:
-
-    go get -u github.com/go-pg/pg
