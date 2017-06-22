@@ -1,7 +1,7 @@
 * [Placeholders](#placeholders)
 * [Select](#select)
+* [Pagination](#pagination)
 * [Column names](#column-names)
-* [Reusing queries](#reusing-queries)
 * [Insert](#insert)
 * [Update](#update)
 * [Delete](#delete)
@@ -11,6 +11,11 @@
 * [Has many to many](#has-many-to-many)
 
 ### Placeholders
+
+go-pg recognizes placeholders (`?`) in queries and replaces them with parameters when queries are executed. Parameters are escaped before replacing according to PostgreSQL rules. Specifically:
+* all parameters are properly quoted against SQL injections;
+* null byte is removed;
+* JSON/JSONB gets `\u0000` escaped as `\\u0000`.
 
 ```go
 package pg_test
@@ -30,12 +35,6 @@ func (p *Params) Sum() int {
 	return p.X + p.Y
 }
 
-// go-pg recognizes placeholders (`?`) in queries and replaces them
-// with parameters when queries are executed. Parameters are escaped
-// before replacing according to PostgreSQL rules. Specifically:
-//   - all parameters are properly quoted against SQL injections;
-//   - null byte is removed;
-//   - JSON/JSONB gets `\u0000` escaped as `\\u0000`.
 func Example_placeholders() {
 	var num int
 
@@ -80,24 +79,38 @@ func Example_placeholders() {
 
 ### Select
 
+Select book by primary key:
+
 ```go
-// Select book by primary key.
+book := Book{Id: 1}
 err := db.Select(&book)
 // SELECT "book"."id", "book"."title", "book"."text"
 // FROM "books" WHERE id = 1
+```
 
-// Select only book title and text.
+Select only book title and text:
+
+```go
 err := db.Model(&book).Column("title", "text").Where("id = ?", 1).Select()
 // SELECT "title", "text"
 // FROM "books" WHERE id = 1
+```
 
-// Select only book title and text into variables.
+Select only book title and text into variables:
+
+```go
 var title, text string
-err := db.Model(&Book{}).Column("title", "text").Where("id = ?", 1).Select(&title, &text)
+err := db.Model(&Book{}).
+    Column("title", "text").
+    Where("id = ?", 1).
+    Select(&title, &text)
 // SELECT "title", "text"
 // FROM "books" WHERE id = 1
+```
 
-// Select book using WHERE ... AND ...
+Select book using `WHERE ... AND ...`:
+
+```go
 err := db.Model(&book).
     Where("id > ?", 100).
     Where("title LIKE ?", "my%").
@@ -107,8 +120,11 @@ err := db.Model(&book).
 // FROM "books"
 // WHERE (id > 100) AND (title LIKE 'my%')
 // LIMIT 1
+```
 
-// Select book using WHERE ... OR ...
+Select book using `WHERE ... OR ...`:
+
+```go
 err := db.Model(&book).
     Where("id > ?", 100).
     WhereOr("title LIKE ?", "my%").
@@ -118,8 +134,11 @@ err := db.Model(&book).
 // FROM "books"
 // WHERE (id > 100) OR (title LIKE 'my%')
 // LIMIT 1
+```
 
-// Select book user WHERE ... AND (... OR ...)
+Select book user `WHERE ... AND (... OR ...)`:
+
+```go
 err := db.Model(&book).
     Where("title LIKE ?", "my%").
     WhereGroup(func(q *orm.Query) (*orm.Query, error) {
@@ -132,33 +151,48 @@ err := db.Model(&book).
 // FROM "books"
 // WHERE (title LIKE 'my%') AND (id = 1 OR id = 2)
 // LIMIT 1
+```
 
-// Select first 20 books.
+Select first 20 books:
+
+```go
 err := db.Model(&books).Order("id ASC").Limit(20).Select()
 // SELECT "book"."id", "book"."title", "book"."text"
 // FROM "books"
 // ORDER BY id ASC LIMIT 20
+```
 
-// Count books.
+Count books:
+
+```go
 count, err := db.Model(&Book{}).Count()
 // SELECT count(*) FROM "books"
+```
 
-// Select 20 books and count all books.
+Select 20 books and count all books:
+
+```go
 count, err := db.Model(&books).Limit(20).SelectAndCount()
 // SELECT "book"."id", "book"."title", "book"."text"
 // FROM "books" LIMIT 20
 //
 // SELECT count(*) FROM "books"
+```
 
-// Select 20 books and count estimated number of books.
+Select 20 books and count estimated number of books:
+
+```go
 count, err := db.Model(&books).Limit(20).SelectAndCountEstimate(100000)
 // SELECT "book"."id", "book"."title", "book"."text"
 // FROM "books" LIMIT 20
 //
 // EXPLAIN SELECT 2147483647 FROM "books"
 // SELECT count(*) FROM "books"
+```
 
-// Select author id and number of books.
+Select author id and number of books:
+
+```go
 var res []struct {
     AuthorId  int
     BookCount int
@@ -173,13 +207,19 @@ err := db.Model(&Book{}).
 // FROM "books" AS "book"
 // GROUP BY author_id
 // ORDER BY book_count DESC
+```
 
-// Select book ids as PostgreSQL array.
+Select book ids as PostgreSQL array:
+
+```go
 var ids []int
 err := db.Model(&Book{}).ColumnExpr("array_agg(id)").Select(pg.Array(&ids))
 // SELECT array_agg(id) FROM "books"
+```
 
-// Select books using WITH statement.
+Select books using WITH statement:
+
+```go
 authorBooks := db.Model(&Book{}).Where("author_id = ?", 1)
 err := db.Model(nil).
     With("author_books", authorBooks).
@@ -190,8 +230,11 @@ err := db.Model(nil).
 //   FROM "books" AS "book" WHERE (author_id = 1)
 // )
 // SELECT * FROM "author_books"
+```
 
-// Same query using WrapWith.
+Same query using WrapWith:
+
+```go
 err := db.Model(&books).
     Where("author_id = ?", 1).
     WrapWith("author_books").
@@ -238,49 +281,41 @@ err := db.Model(&book).Column("_", "Author").Select()
 // WHERE id = 1
 ```
 
-### Reusing queries
+### Pagination
 
 ```go
-// Pager sets LIMIT and OFFSET from the URL values:
-//   - ?limit=10 - sets q.Limit(10), max limit is 1000.
-//   - ?page=5 - sets q.Offset((page - 1) * limit), max offset is 1000000.
-func Pager(urlValues url.Values, defaultLimit int) func(*Query) (*Query, error) {
-	return func(q *Query) (*Query, error) {
-		const maxLimit = 1000
-		const maxOffset = 1e6
+var books []Book
+err := db.Model(&books).
+    Apply(orm.Pagination(req.URL.Query())).
+    Select()
+// SELECT * FROM "books" LIMIT 100
+```
 
-		limit, err := intParam(urlValues, "limit")
-		if err != nil {
-			return nil, err
-		}
-		if limit < 1 {
-			limit = defaultLimit
-		} else if limit > maxLimit {
-			return nil, fmt.Errorf("limit can't bigger than %d", maxLimit)
-		}
-		if limit > 0 {
-			q = q.Limit(limit)
-		}
+You can also embed `orm.Pager` into your filter:
 
-		page, err := intParam(urlValues, "page")
-		if err != nil {
-			return nil, err
-		}
-		if page > 0 {
-			offset := (page - 1) * limit
-			if offset > maxOffset {
-				return nil, fmt.Errorf("offset can't bigger than %d", maxOffset)
-			}
-			q = q.Offset(offset)
-		}
-
-		return q, nil
-	}
+```go
+type BookFilter struct {
+    orm.Pager
+    AuthorID int64
 }
 
+func (f *BookFilter) Filter(q *orm.Query) (*orm.Query, error) {
+    if f.AuthorID > 0 {
+        q = q.Where("b.author_id = ?", f.AuthorID)
+    }
+    q = q.Apply(f.Paginate)
+    return q, nil
+}
+
+var filter BookFilter
+filter.SetURLValues(req.URL.Query())
+filter.AuthorID = 10
+
 var books []Book
-err := db.Model(&books).Apply(orm.Pager(req.URL.Query())).Select()
-// SELECT * FROM "books" LIMIT 20
+err := db.Model(&books).Apply(filter.Filter).Select()
+// SELECT * FROM books
+// WHERE b.author_id = 10
+// LIMIT 100
 ```
 
 ### Insert
