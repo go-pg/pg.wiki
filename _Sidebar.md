@@ -5,7 +5,7 @@
   * [Placeholders](https://github.com/go-pg/pg/wiki/Writing-Queries#placeholders)
   * [Select](https://github.com/go-pg/pg/wiki/Writing-Queries#select)
   * [Column names](https://github.com/go-pg/pg/wiki/Writing-Queries#column-names)
-  * [Reusing queries](https://github.com/go-pg/pg/wiki/Writing-Queries#reusing-queries)
+  * [Pagination](https://github.com/go-pg/pg/wiki/Writing-Queries#pagination)
   * [Insert](https://github.com/go-pg/pg/wiki/Writing-Queries#insert)
   * [Update](https://github.com/go-pg/pg/wiki/Writing-Queries#update)
   * [Delete](https://github.com/go-pg/pg/wiki/Writing-Queries#delete)
