@@ -1,7 +1,7 @@
 * [Placeholders](#placeholders)
 * [Select](#select)
-* [Pagination](#pagination)
 * [Column names](#column-names)
+* [Pagination](#pagination)
 * [Insert](#insert)
 * [Update](#update)
 * [Delete](#delete)
@@ -249,8 +249,9 @@ err := db.Model(&books).
 
 ### Column names
 
+Select book and associated author:
+
 ```go
-// Select book and associated author.
 err := db.Model(&book).Column("Author").Select()
 // SELECT
 //   "book"."id", "book"."title", "book"."text",
@@ -258,22 +259,31 @@ err := db.Model(&book).Column("Author").Select()
 // FROM "books"
 // LEFT JOIN "users" AS "author" ON "author"."id" = "book"."author_id"
 // WHERE id = 1
+```
 
-// Select book id and associated author id.
+Select book id and associated author id:
+
+```go
 err := db.Model(&book).Column("book.id", "Author.id").Select()
 // SELECT "book"."id", "author"."id" AS "author__id"
 // FROM "books"
 // LEFT JOIN "users" AS "author" ON "author"."id" = "book"."author_id"
 // WHERE id = 1
+```
 
-// Select book and join author without selecting it.
+Select book and join author without selecting it:
+
+```go
 err := db.Model(&book).Column("Author._").Select()
 // SELECT "book"."id"
 // FROM "books"
 // LEFT JOIN "users" AS "author" ON "author"."id" = "book"."author_id"
 // WHERE id = 1
+```
 
-// Join and select book author without selecting book.
+Join and select book author without selecting book:
+
+```go
 err := db.Model(&book).Column("_", "Author").Select()
 // SELECT "author"."id" AS "author__id", "author"."name" AS "author__name"
 // FROM "books"
