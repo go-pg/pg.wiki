@@ -2,9 +2,6 @@ Install:
 
     go get -u github.com/go-pg/pg
 
-Please see [package examples](http://godoc.org/github.com/go-pg/pg#pkg-examples) to get the idea how to use this package.
-
-* [Quickstart](https://github.com/go-pg/pg/wiki/Examples#quickstart)
 * [Model definition](https://github.com/go-pg/pg/wiki/Model-Definition)
 * [Model hooks](https://github.com/go-pg/pg/wiki/Model-Hooks)
 * [Writing queries](https://github.com/go-pg/pg/wiki/Writing-Queries)
