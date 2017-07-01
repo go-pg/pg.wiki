@@ -313,12 +313,12 @@ func (f *BookFilter) Filter(q *orm.Query) (*orm.Query, error) {
     if f.AuthorID > 0 {
         q = q.Where("b.author_id = ?", f.AuthorID)
     }
-    q = q.Apply(f.Paginate)
+    q = q.Apply(f.Pager.Paginate)
     return q, nil
 }
 
 var filter BookFilter
-filter.SetURLValues(req.URL.Query())
+filter.Pager.SetURLValues(req.URL.Query())
 filter.AuthorID = 10
 
 var books []Book
@@ -330,20 +330,30 @@ err := db.Model(&books).Apply(filter.Filter).Select()
 
 ### Insert
 
+Insert new book returning primary keys:
+
 ```go
-// Insert new book returning primary keys.
 err := db.Insert(&book)
 // INSERT INTO "books" (title, text) VALUES ('my title', 'my text') RETURNING "id"
+```
 
-// Insert new book returning all columns.
+Insert new book returning all columns:
+
+```go
 err := db.Model(&book).Returning("*").Insert()
 // INSERT INTO "books" (title, text) VALUES ('my title', 'my text') RETURNING *
+```
 
-// Insert multiple books with single query.
+Insert multiple books with single query:
+
+```go
 err := db.Model(&book1, &book2).Insert()
 // INSERT INTO "books" (title, text) VALUES ('title1', 'text2'), ('title2', 'text2') RETURNING *
+```
 
-// Select existing book by name or create new book.
+Select existing book by name or create new book:
+
+```go
 err := db.Model(&book).
     Where("title = ?title").
     OnConflict("DO NOTHING"). // optional
@@ -351,8 +361,11 @@ err := db.Model(&book).
 // 1. SELECT * FROM "books" WHERE title = 'my title'
 // 2. INSERT INTO "books" (title, text) VALUES ('my title', 'my text') RETURNING "id"
 // 3. go to step 1 on error
+```
 
-// Insert new book or update existing one.
+Insert new book or update existing one:
+
+```go
 _, err := db.Model(&book).
     OnConflict("(id) DO UPDATE").
     Set("title = ?title").
@@ -363,20 +376,31 @@ _, err := db.Model(&book).
 
 ### Update
 
+Update all columns except primary keys:
+
 ```go
-// Update all columns except primary keys.
 err := db.Update(&book)
 // UPDATE books SET title = 'my title', text = 'my text' WHERE id = 1
+```
 
-// Update only column "title".
+Update only column "title":
+
+```go
 res, err := db.Model(&book).Set("title = ?title").Where("id = ?id").Update()
 // UPDATE books SET title = 'my title' WHERE id = 1
+```
 
-// Update only column "title".
+Update only column "title":
+
+```
+go
 res, err := db.Model(&book).Column("title").Update()
 // UPDATE books SET title = 'my title' WHERE id = 1
+```
 
-// Upper column "title" and scan it.
+Upper column "title" and scan it:
+
+```go
 var title string
 res, err := db.Model(&book).
     Set("title = upper(title)").
@@ -384,8 +408,11 @@ res, err := db.Model(&book).
     Returning("title").
     Update(&title)
 // UPDATE books SET title = upper(title) WHERE id = 1 RETURNING title
+```
 
-// Update multiple books with single query.
+Update multiple books with single query:
+
+```go
 err := db.Model(&book1, &book2).Update()
 // UPDATE books AS book SET title = _data.title, text = _data.text
 // FROM (VALUES (1, 'title1', 'text1'), (2, 'title2', 'text2')) AS _data (id, title, text)
@@ -394,12 +421,16 @@ err := db.Model(&book1, &book2).Update()
 
 ### Delete
 
+Delete book by primary key:
+
 ```go
-// Delete book by primary key.
 err := db.Delete(&book)
 // DELETE FROM "books" WHERE id = 1
+```
 
-// Delete book by title.
+Delete book by title:
+
+```go
 res, err := db.Model(&book).Where("title = ?title").Delete()
 // DELETE FROM "books" WHERE title = 'my title'
 ```
