@@ -3,6 +3,7 @@
 * [Writing queries](https://github.com/go-pg/pg/wiki/Writing-Queries)
   * [Placeholders](https://github.com/go-pg/pg/wiki/Writing-Queries#placeholders)
   * [Select](https://github.com/go-pg/pg/wiki/Writing-Queries#select)
+  * [CTE and subqueries](https://github.com/go-pg/pg/wiki/Writing-Queries#cte-and-subqueries)
   * [Column names](https://github.com/go-pg/pg/wiki/Writing-Queries#column-names)
   * [Pagination](https://github.com/go-pg/pg/wiki/Writing-Queries#pagination)
   * [Insert](https://github.com/go-pg/pg/wiki/Writing-Queries#insert)
