@@ -224,6 +224,7 @@ Select books using WITH statement:
 
 ```go
 authorBooks := db.Model(&Book{}).Where("author_id = ?", 1)
+
 err := db.Model(nil).
     With("author_books", authorBooks).
     Table("author_books").
@@ -252,8 +253,9 @@ err := db.Model(&books).
 
 Same query using subquery in select:
 
-```
+```go
 authorBooks := db.Model(&Book{}).Where("author_id = ?", 1)
+
 err := db.Model(nil).TableExpr("(?)", author_books).Select(&books)
 // SELECT * FROM (
 //   SELECT "book"."id", "book"."title", "book"."text"
