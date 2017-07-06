@@ -1,5 +1,6 @@
 * [Placeholders](#placeholders)
 * [Select](#select)
+* [CTE and subqueries](#cte-and-subqueries)
 * [Column names](#column-names)
 * [Pagination](#pagination)
 * [Insert](#insert)
@@ -217,6 +218,8 @@ err := db.Model(&Book{}).ColumnExpr("array_agg(id)").Select(pg.Array(&ids))
 // SELECT array_agg(id) FROM "books"
 ```
 
+### CTE and subqueries
+
 Select books using WITH statement:
 
 ```go
@@ -245,6 +248,17 @@ err := db.Model(&books).
 //   FROM "books" AS "book" WHERE (author_id = 1)
 // )
 // SELECT * FROM "author_books"
+```
+
+Same query using subquery in select:
+
+```
+authorBooks := db.Model(&Book{}).Where("author_id = ?", 1)
+err := db.Model(nil).TableExpr("(?)", author_books).Select(&books)
+// SELECT * FROM (
+//   SELECT "book"."id", "book"."title", "book"."text"
+//   FROM "books" AS "book" WHERE (author_id = 1)
+// )
 ```
 
 ### Column names
