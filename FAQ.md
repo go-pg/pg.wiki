@@ -28,7 +28,7 @@ tail -f /var/log/postgresql/postgresql-9.5-main.log
 
 ### How to connect to Google SQL?
 
-```
+```go
 import "github.com/GoogleCloudPlatform/cloudsql-proxy/proxy/proxy"
 
 db := pg.Connect(&pg.Options{
