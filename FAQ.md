@@ -26,6 +26,18 @@ Then just tail the log file:
 tail -f /var/log/postgresql/postgresql-9.5-main.log
 ```
 
+### How to connect to Google SQL?
+
+```
+import "github.com/GoogleCloudPlatform/cloudsql-proxy/proxy/proxy"
+
+db := pg.Connect(&pg.Options{
+    Dialer: func(network, addr string) (net.Conn, error) {
+        return proxy.Dial("project-name:region:instance-name")
+    },
+})
+```
+
 ### Why go-pg?
 
 - No `rows.Close` to manually manage connections.
