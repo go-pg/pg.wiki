@@ -26,7 +26,7 @@ Then just tail the log file:
 tail -f /var/log/postgresql/postgresql-9.5-main.log
 ```
 
-### How to connect to Google SQL?
+### How to connect to Google SQL using proxy?
 
 ```go
 import "github.com/GoogleCloudPlatform/cloudsql-proxy/proxy/proxy"
