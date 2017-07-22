@@ -10,6 +10,7 @@
 * [Belongs to](#belongs-to)
 * [Has many](#has-many)
 * [Has many to many](#has-many-to-many)
+* [Executing custom queries](#executing-custom-queries)
 
 ### Placeholders
 
@@ -651,7 +652,7 @@ err := db.Model(&item).Column("item.*", "Items").First()
 
 Create index for the table:
 
-```
+```go
 _, err := db.Model(&Book{}).Exec(`
     CREATE INDEX CONCURRENTLY books_author_id_idx
     ON ?TableName(author_id)
@@ -660,7 +661,7 @@ _, err := db.Model(&Book{}).Exec(`
 
 Or:
 
-```
+```go
 var count int
 _, err := db.Model(&Book{}).QueryOne(pg.Scan(&count), `
     SELECT count(*)
