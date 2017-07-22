@@ -646,3 +646,24 @@ err := db.Model(&item).Column("item.*", "Items").First()
 // JOIN "item_to_items" ON ("item_to_items"."item_id") IN ((1))
 // WHERE ("item"."id" = "item_to_items"."sub_id")
 ```
+
+### Executing custom queries
+
+Create index for the table:
+
+```
+_, err := db.Model(&Book{}).Exec(`
+    CREATE INDEX CONCURRENTLY books_author_id_idx
+    ON ?TableName(author_id)
+`)
+```
+
+Or:
+
+```
+var count int
+_, err := db.Model(&Book{}).QueryOne(pg.Scan(&count), `
+    SELECT count(*)
+    FROM ?TableName AS ?TableAlias`
+)
+```
