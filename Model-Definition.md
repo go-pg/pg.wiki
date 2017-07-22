@@ -22,6 +22,10 @@ Column type is derived from Go struct field type, e.g. Go `string` is mapped to 
 | net.IP                | inet             |
 | net.IPNet             | cidr             |
 
+In order to use PostgreSQL array you have to add `pg:",array"` [tag to the struct field](https://godoc.org/github.com/go-pg/pg#example-DB-Model-PostgresArrayStructTag) or use [pg.Array wrapper](https://godoc.org/github.com/go-pg/pg#example-Array).
+
+In order to use PostgreSQL Hstore you have to add `pg:",hstore" [tag to the struct field](https://godoc.org/github.com/go-pg/pg#example-DB-Model-HstoreStructTag) or use [pg.Hstore wrapper](https://godoc.org/github.com/go-pg/pg#example-Hstore).
+
 Please *note* that most struct tags in the following example have the same values as the defaults and are included only for demonstration purposes.
 
 ```go
