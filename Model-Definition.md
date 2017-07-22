@@ -1,4 +1,26 @@
-Models are defined using Go structs which are mapped to PostgreSQL tables. Exported struct fields are mapped to table columns. Table name and alias are automatically derived from struct name by underscoring it. Table name is also pluralized, e.g. struct `Genre` gets table name `genres` and alias `genre`. Default table name can be overrided using `tableName` field. Column name is derived from struct field name by underscoring it, e.g. struct field `ParentId` gets column name `parent_id`. Default column name can be overridden using `sql` tag. Order of struct fields does not matter with the only exception being primary keys that must be defined before any other fields. Otherwise table relationships can be recognized incorrectly.
+Models are defined using Go structs which are mapped to PostgreSQL tables. Exported struct fields are mapped to table columns, unexported fields are ignored.
+
+Table name and alias are automatically derived from the struct name by underscoring it. Table name is also pluralized, e.g. struct `Genre` gets table name `genres` and alias `genre`. Default table name can be overrided using `tableName` field.
+
+Column name is derived from the struct field name by underscoring it, e.g. struct field `ParentId` gets column name `parent_id`. Default column name can be overridden using `sql` tag. Order of struct fields does not matter with the only exception being primary keys that must be defined before any other fields. Otherwise table relationships can be recognized incorrectly.
+
+Column type is derived from Go struct field type, e.g. Go `string` is mapped to PostgreSQL `text`.
+
+| Go type               | PostgreSQL type  |
+|-----------------------|------------------|
+| int8, uint8, int16    | smallint         |
+| uint16, int32         | integer          |
+| uint32, int64, int    | bigint           |
+| uint, uint64          | decimal          |
+| float32               | real             |
+| float64               | double precision |
+| bool                  | boolean          |
+| string                | text             |
+| []byte                | bytea            |
+| struct, map, array    | jsonb            |
+| time.Time             | timestamptz      |
+| net.IP                | inet             |
+| net.IPNet             | cidr             |
 
 Please *note* that most struct tags in the following example have the same values as the defaults and are included only for demonstration purposes.
 
