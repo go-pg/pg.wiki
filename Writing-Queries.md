@@ -619,8 +619,8 @@ for _, q := range qs {
 var user User
 err := db.Model(&user).
     Column("user.*", "Profiles").
-    Relation("Profiles", func(q *orm.Query) *orm.Query {
-        return q.Where("active IS TRUE")
+    Relation("Profiles", func(q *orm.Query) (*orm.Query, error) {
+        return q.Where("active IS TRUE"), nil
     }).
     First()
 if err != nil {
