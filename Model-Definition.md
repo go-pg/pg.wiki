@@ -40,8 +40,8 @@ type Genre struct {
 
 	Books []Book `pg:",many2many:book_genres"` // many to many relation
 
-	ParentId  int
-	Subgenres []Genre `pg:",fk:Parent"` // fk specifies prefix for foreign key (ParentId)
+	ParentId  int `pg:",fk:Parent"` // fk specifies prefix for foreign key (ParentId)
+	Subgenres []Genre
 
         Active  bool `sql:",notnull"` // without notnull, false value will be translated to NULL
 }
