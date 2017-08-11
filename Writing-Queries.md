@@ -62,23 +62,39 @@ func Example_placeholders() {
 		X: 1,
 		Y: 1,
 	}
-	_, err = db.Query(pg.Scan(&num), "SELECT ?x + ?y + ?Sum", &params)
+	_, err = db.Query(pg.Scan(&num), "SELECT ?x + ?y + ?Sum", params)
 	if err != nil {
 		panic(err)
 	}
 	fmt.Println("named:", num)
 
 	// Global params.
-	_, err = db.WithParam("z", 1).Query(pg.Scan(&num), "SELECT ?x + ?y + ?z", &params)
+	_, err = db.WithParam("z", 1).Query(pg.Scan(&num), "SELECT ?x + ?y + ?z", params)
 	if err != nil {
 		panic(err)
 	}
 	fmt.Println("global:", num)
 
+	// Model params.
+	var tableName, tableAlias, columns string
+	_, err = db.Model(&Params{}).Query(
+		pg.Scan(&tableName, &tableAlias, &columns),
+		"SELECT '?TableName', '?TableAlias', '?Columns'",
+	)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("table name:", tableName)
+	fmt.Println("table alias:", tableAlias)
+	fmt.Println("columns:", columns)
+
 	// Output: simple: 42
 	// indexed: 2
 	// named: 4
 	// global: 3
+	// table name: "params"
+	// table alias: "params"
+	// columns: "x", "y"
 }
 ```
 
