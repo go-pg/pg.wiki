@@ -1,6 +1,14 @@
 Models are defined using Go structs which are mapped to PostgreSQL tables. Exported struct fields are mapped to table columns, unexported fields are ignored.
 
-Table name and alias are automatically derived from the struct name by underscoring it. Table name is also pluralized, e.g. struct `Genre` gets table name `genres` and alias `genre`. Default table name can be overrided using `tableName` field.
+Table name and alias are automatically derived from the struct name by underscoring it. Table name is also pluralized, e.g. struct `Genre` gets table name `genres` and alias `genre`. Default table name can be overrided using `tableName` field. You can also override default function that pluralizes struct name via:
+
+```go
+func init() {
+	orm.SetTableNameInflector(func(s string) string {
+		return "myprefix_" + s
+	)
+}
+```
 
 Column name is derived from the struct field name by underscoring it, e.g. struct field `ParentId` gets column name `parent_id`. Default column name can be overridden using `sql` tag. Order of struct fields does not matter with the only exception being primary keys that must be defined before any other fields. Otherwise table relationships can be recognized incorrectly.
 
