@@ -76,7 +76,7 @@ type BookGenre struct {
 	BookId  int `sql:",pk"` // pk tag is used to mark field as primary key
 	GenreId int `sql:",pk"`
 
-	Genre_Rating int // belongs to and is copied to Genre model
+	GenreRating int // belongs to and is copied to Genre model
 }
 
 type Book struct {
