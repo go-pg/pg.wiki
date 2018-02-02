@@ -428,8 +428,7 @@ res, err := db.Model(&book).Set("title = ?title").Where("id = ?id").Update()
 
 Update only column "title":
 
-```
-go
+```go
 res, err := db.Model(&book).Column("title").Update()
 // UPDATE books SET title = 'my title' WHERE id = 1
 ```
