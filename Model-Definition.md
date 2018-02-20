@@ -19,7 +19,7 @@ Column type is derived from Go struct field type, e.g. Go `string` is mapped to 
 | int8, uint8, int16    | smallint         |
 | uint16, int32         | integer          |
 | uint32, int64, int    | bigint           |
-| uint, uint64          | decimal          |
+| uint, uint64          | bigint           |
 | float32               | real             |
 | float64               | double precision |
 | bool                  | boolean          |
