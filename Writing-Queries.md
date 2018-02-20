@@ -652,7 +652,7 @@ Following example selects one item and all subitems using itermediary `item_to_i
 ```go
 type Item struct {
     Id    int
-    Items []Item `pg:",many2many:item_to_items,joinFK:Sub"`
+    Items []Item `pg:",many2many:item_to_items,joinFK:sub_id"`
 }
 
 err := db.Model(&item).Column("item.*", "Items").First()
