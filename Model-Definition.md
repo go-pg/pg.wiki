@@ -46,24 +46,28 @@ type Genre struct {
 	Name   string
 	Rating int `sql:"-"` // - is used to ignore field
 
-	Books []Book `pg:",many2many:book_genres"` // many to many relation
+	Books []Book `pg:"many2many:book_genres"` // many to many relation
 
-	ParentId  int `pg:",fk:Parent"` // fk specifies prefix for foreign key (ParentId)
-	Subgenres []Genre
-
-        Active  bool `sql:",notnull"` // without notnull, false value will be translated to NULL
+	ParentId  int
+	Subgenres []Genre `pg:"fk:parent_"` // fk specifies prefix for foreign key (parent_id)
 }
-
-
 
 func (g Genre) String() string {
 	return fmt.Sprintf("Genre<Id=%d Name=%q>", g.Id, g.Name)
 }
 
+type Image struct {
+	Id   int
+	Path string
+}
+
 type Author struct {
-	ID    int // both "Id" and "ID" are detected as primary key
-	Name  string
+	ID    int     // both "Id" and "ID" are detected as primary key
+	Name  string  `sql:",unique"`
 	Books []*Book // has many relation
+
+	AvatarId int
+	Avatar   Image
 }
 
 func (a Author) String() string {
@@ -71,10 +75,12 @@ func (a Author) String() string {
 }
 
 type BookGenre struct {
-	tableName struct{} `sql:",alias:bg"` // custom table alias
+	tableName struct{} `sql:"alias:bg"` // custom table alias
 
 	BookId  int `sql:",pk"` // pk tag is used to mark field as primary key
+	Book    *Book
 	GenreId int `sql:",pk"`
+	Genre   *Genre
 
 	Genre_Rating int // belongs to and is copied to Genre model
 }
@@ -83,14 +89,15 @@ type Book struct {
 	Id        int
 	Title     string
 	AuthorID  int
-	Author    *Author // has one relation
+	Author    Author // has one relation
 	EditorID  int
 	Editor    *Author // has one relation
 	CreatedAt time.Time
+	UpdatedAt time.Time
 
-	Genres       []Genre       `pg:",many2many:book_genres" gorm:"many2many:book_genres;"` // many to many relation
+	Genres       []Genre       `pg:"many2many:book_genres"` // many to many relation
 	Translations []Translation // has many relation
-	Comments     []Comment     `pg:",polymorphic:Trackable"` // has many polymorphic relation
+	Comments     []Comment     `pg:"polymorphic:trackable_"` // has many polymorphic relation
 }
 
 func (b Book) String() string {
@@ -104,11 +111,9 @@ func (b *Book) BeforeInsert(db orm.DB) error {
 	return nil
 }
 
-
-
 // BookWithCommentCount is like Book model, but has additional CommentCount
 // field that is used to select data into it. The use of `pg:",override"` tag
-// is essential here to override internal model properties such as table name.
+// is essential here and it overrides internal model properties such as table name.
 type BookWithCommentCount struct {
 	Book `pg:",override"`
 
@@ -120,10 +125,10 @@ type Translation struct {
 
 	Id     int
 	BookId int
-	Book   *Book // belongs to relation
+	Book   *Book // has one relation
 	Lang   string
 
-	Comments []Comment `pg:",polymorphic:Trackable"` // has many polymorphic relation
+	Comments []Comment `pg:",polymorphic:trackable_"` // has many polymorphic relation
 }
 
 type Comment struct {
