@@ -26,7 +26,7 @@ Then just tail the log file:
 tail -f /var/log/postgresql/postgresql-9.5-main.log
 ```
 
-### How to connect to Google SQL using proxy?
+### How to connect to Google Cloud SQL using proxy?
 
 ```go
 import "github.com/GoogleCloudPlatform/cloudsql-proxy/proxy/proxy"
@@ -36,6 +36,47 @@ db := pg.Connect(&pg.Options{
         return proxy.Dial("project-name:region:instance-name")
     },
 })
+```
+
+### How to connect to Google Cloud SQL from App Engine (standard environment)?
+
+```go
+// +build appengine
+
+package myapp
+
+import (
+	"net"
+	"os"
+
+	"github.com/go-pg/pg"
+	"google.golang.org/appengine"
+	"google.golang.org/appengine/cloudsql"
+)
+
+func NewDB() *pg.DB {
+	// Connect to local instance in development
+	// Environment variables can be set via app.yaml
+	if appengine.IsDevAppServer() {
+		return pg.Connect(&pg.Options{
+			Addr:     os.Getenv("LOCALSQL_HOST"),
+			User:     os.Getenv("LOCALSQL_PORT"),
+			Password: os.Getenv("LOCALSQL_USER"),
+			Database: os.Getenv("LOCALSQL_PASS"),
+		})
+	}
+
+	// Connect to Cloud SQL in production
+	// Environment variables can be set via app.yaml
+	return pg.Connect(&pg.Options{
+		Dialer: func(network, addr string) (net.Conn, error) {
+			return cloudsql.Dial(os.Getenv("CLOUDSQL_HOST")) // project-name:region:instance-name
+		},
+		User:     os.Getenv("CLOUDSQL_USER"),
+		Password: os.Getenv("CLOUDSQL_PASS"),
+		Database: os.Getenv("CLOUDSQL_NAME"),
+	})
+}
 ```
 
 ### Why go-pg?
