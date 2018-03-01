@@ -6,7 +6,7 @@ Table name and alias are automatically derived from the struct name by underscor
 func init() {
 	orm.SetTableNameInflector(func(s string) string {
 		return "myprefix_" + s
-	)
+	})
 }
 ```
 
