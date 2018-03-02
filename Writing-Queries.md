@@ -238,6 +238,16 @@ err := db.Model(&Book{}).ColumnExpr("array_agg(id)").Select(pg.Array(&ids))
 // SELECT array_agg(id) FROM "books"
 ```
 
+Select by multiple ids:
+
+```go
+ids := []int{1, 2, 3}
+err := db.Model(&Book{}).
+    Where("id in (?)", pg.In(ids)).
+    Select()
+// SELECT * FROM books WHERE id IN (1, 2, 3)
+```
+
 ### CTE and subqueries
 
 Select books using WITH statement:
