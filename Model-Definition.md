@@ -1,6 +1,14 @@
 Models are defined using Go structs which are mapped to PostgreSQL tables. Exported struct fields are mapped to table columns, unexported fields are ignored.
 
-Table name and alias are automatically derived from the struct name by underscoring it. Table name is also pluralized, e.g. struct `Genre` gets table name `genres` and alias `genre`. Default table name can be overrided using `tableName` field. You can also override default function that pluralizes struct name via:
+Table name and alias are automatically derived from the struct name by underscoring it. Table name is also pluralized, e.g. struct `Genre` gets table name `genres` and alias `genre`. Default table name can be overrided using `tableName` field:
+
+```go
+type Genre struct {
+	tableName struct{} `sql:"myprefix_genres"`
+}
+```
+
+You can also override default function that pluralizes struct name via:
 
 ```go
 func init() {
@@ -10,7 +18,15 @@ func init() {
 }
 ```
 
-Column name is derived from the struct field name by underscoring it, e.g. struct field `ParentId` gets column name `parent_id`. Default column name can be overridden using `sql` tag. Order of struct fields does not matter with the only exception being primary keys that must be defined before any other fields. Otherwise table relationships can be recognized incorrectly.
+Column name is derived from the struct field name by underscoring it, e.g. struct field `ParentId` gets column name `parent_id`. Default column name can be overridden using `sql` tag:
+
+```go
+type Genre struct {
+    Id int `sql:"pk_id"`
+}
+```
+
+Order of struct fields does not matter with the only exception being primary keys that must be defined before any other fields. Otherwise table relationships can be recognized incorrectly.
 
 Column type is derived from Go struct field type, e.g. Go `string` is mapped to PostgreSQL `text`. Default column type can be overriden with `sql:"type:varchar(255)"` tag.
 
@@ -49,11 +65,7 @@ type Genre struct {
 	Books []Book `pg:"many2many:book_genres"` // many to many relation
 
 	ParentId  int
-	Subgenres []Genre `pg:"fk:parent_"` // fk specifies prefix for foreign key (parent_id)
-}
-
-func (g Genre) String() string {
-	return fmt.Sprintf("Genre<Id=%d Name=%q>", g.Id, g.Name)
+	Subgenres []Genre `pg:"fk:parent_id"` // fk specifies prefix foreign key
 }
 
 type Image struct {
@@ -98,10 +110,6 @@ type Book struct {
 	Genres       []Genre       `pg:"many2many:book_genres"` // many to many relation
 	Translations []Translation // has many relation
 	Comments     []Comment     `pg:"polymorphic:trackable_"` // has many polymorphic relation
-}
-
-func (b Book) String() string {
-	return fmt.Sprintf("Book<Id=%d Title=%q>", b.Id, b.Title)
 }
 
 func (b *Book) BeforeInsert(db orm.DB) error {
