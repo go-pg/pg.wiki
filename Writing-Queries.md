@@ -110,6 +110,15 @@ err := db.Select(book)
 // FROM "books" WHERE id = 1
 ```
 
+Same more explicitly:
+
+```go
+book := new(Book)
+err := db.Select(book).Where("id = ?", 1)
+// SELECT "book"."id", "book"."title", "book"."text"
+// FROM "books" WHERE id = 1
+```
+
 Select only book title and text:
 
 ```go
@@ -122,7 +131,7 @@ Select only book title and text into variables:
 
 ```go
 var title, text string
-err := db.Model(&Book{}).
+err := db.Model((*Book)(nil)).
     Column("title", "text").
     Where("id = ?", 1).
     Select(&title, &text)
@@ -188,7 +197,7 @@ err := db.Model(&books).Order("id ASC").Limit(20).Select()
 Count books:
 
 ```go
-count, err := db.Model(&Book{}).Count()
+count, err := db.Model((*Book)(nil)).Count()
 // SELECT count(*) FROM "books"
 ```
 
@@ -220,7 +229,7 @@ var res []struct {
     AuthorId  int
     BookCount int
 }
-err := db.Model(&Book{}).
+err := db.Model((*Book)(nil)).
     Column("author_id").
     ColumnExpr("count(*) AS book_count").
     Group("author_id").
@@ -236,7 +245,7 @@ Select book ids as PostgreSQL array:
 
 ```go
 var ids []int
-err := db.Model(&Book{}).ColumnExpr("array_agg(id)").Select(pg.Array(&ids))
+err := db.Model((*Book)(nil)).ColumnExpr("array_agg(id)").Select(pg.Array(&ids))
 // SELECT array_agg(id) FROM "books"
 ```
 
@@ -244,7 +253,7 @@ Select by multiple ids:
 
 ```go
 ids := []int{1, 2, 3}
-err := db.Model(&Book{}).
+err := db.Model((*Book)(nil)).
     Where("id in (?)", pg.In(ids)).
     Select()
 // SELECT * FROM books WHERE id IN (1, 2, 3)
@@ -280,9 +289,9 @@ q.Join("LEFT JOIN authors AS a").
 Select books using WITH statement:
 
 ```go
-authorBooks := db.Model(&Book{}).Where("author_id = ?", 1)
+authorBooks := db.Model((*Book)(nil)).Where("author_id = ?", 1)
 
-err := db.Model(nil).
+err := db.Model().
     With("author_books", authorBooks).
     Table("author_books").
     Select(&books)
@@ -311,7 +320,7 @@ err := db.Model(&books).
 Same query using subquery in select:
 
 ```go
-authorBooks := db.Model(&Book{}).Where("author_id = ?", 1)
+authorBooks := db.Model((*Book)(nil)).Where("author_id = ?", 1)
 
 err := db.Model(nil).TableExpr("(?)", author_books).Select(&books)
 // SELECT * FROM (
@@ -325,7 +334,7 @@ err := db.Model(nil).TableExpr("(?)", author_books).Select(&books)
 Select book and associated author:
 
 ```go
-err := db.Model(&book).Column("Author").Select()
+err := db.Model(book).Column("Author").Select()
 // SELECT
 //   "book"."id", "book"."title", "book"."text",
 //   "author"."id" AS "author__id", "author"."name" AS "author__name"
@@ -337,7 +346,7 @@ err := db.Model(&book).Column("Author").Select()
 Select book id and associated author id:
 
 ```go
-err := db.Model(&book).Column("book.id", "Author.id").Select()
+err := db.Model(book).Column("book.id", "Author.id").Select()
 // SELECT "book"."id", "author"."id" AS "author__id"
 // FROM "books"
 // LEFT JOIN "users" AS "author" ON "author"."id" = "book"."author_id"
@@ -347,7 +356,7 @@ err := db.Model(&book).Column("book.id", "Author.id").Select()
 Select book and join author without selecting it:
 
 ```go
-err := db.Model(&book).Column("Author._").Select()
+err := db.Model(book).Column("Author._").Select()
 // SELECT "book"."id"
 // FROM "books"
 // LEFT JOIN "users" AS "author" ON "author"."id" = "book"."author_id"
@@ -357,7 +366,7 @@ err := db.Model(&book).Column("Author._").Select()
 Join and select book author without selecting book:
 
 ```go
-err := db.Model(&book).Column("_", "Author").Select()
+err := db.Model(book).Column("_", "Author").Select()
 // SELECT "author"."id" AS "author__id", "author"."name" AS "author__name"
 // FROM "books"
 // LEFT JOIN "users" AS "author" ON "author"."id" = "book"."author_id"
@@ -417,28 +426,28 @@ err := db.Model(&books).Apply(filter.Filter).Select()
 Insert new book returning primary keys:
 
 ```go
-err := db.Insert(&book)
+err := db.Insert(book)
 // INSERT INTO "books" (title, text) VALUES ('my title', 'my text') RETURNING "id"
 ```
 
 Insert new book returning all columns:
 
 ```go
-err := db.Model(&book).Returning("*").Insert()
+err := db.Model(book).Returning("*").Insert()
 // INSERT INTO "books" (title, text) VALUES ('my title', 'my text') RETURNING *
 ```
 
 Insert multiple books with single query:
 
 ```go
-err := db.Model(&book1, &book2).Insert()
+err := db.Model(book1, book2).Insert()
 // INSERT INTO "books" (title, text) VALUES ('title1', 'text2'), ('title2', 'text2') RETURNING *
 ```
 
 Select existing book by name or create new book:
 
 ```go
-err := db.Model(&book).
+err := db.Model(book).
     Where("title = ?title").
     OnConflict("DO NOTHING"). // optional
     SelectOrInsert()
@@ -450,7 +459,7 @@ err := db.Model(&book).
 Insert new book or update existing one:
 
 ```go
-_, err := db.Model(&book).
+_, err := db.Model(book).
     OnConflict("(id) DO UPDATE").
     Set("title = ?title").
     Insert()
@@ -463,21 +472,21 @@ _, err := db.Model(&book).
 Update all columns except primary keys:
 
 ```go
-err := db.Update(&book)
+err := db.Update(book)
 // UPDATE books SET title = 'my title', text = 'my text' WHERE id = 1
 ```
 
 Update only column "title":
 
 ```go
-res, err := db.Model(&book).Set("title = ?title").Where("id = ?id").Update()
+res, err := db.Model(book).Set("title = ?title").Where("id = ?id").Update()
 // UPDATE books SET title = 'my title' WHERE id = 1
 ```
 
 Update only column "title":
 
 ```go
-res, err := db.Model(&book).Column("title").Update()
+res, err := db.Model(book).Column("title").Update()
 // UPDATE books SET title = 'my title' WHERE id = 1
 ```
 
@@ -485,7 +494,7 @@ Upper column "title" and scan it:
 
 ```go
 var title string
-res, err := db.Model(&book).
+res, err := db.Model(book).
     Set("title = upper(title)").
     Where("id = ?", 1).
     Returning("title").
@@ -496,7 +505,7 @@ res, err := db.Model(&book).
 Update multiple books with single query:
 
 ```go
-err := db.Model(&book1, &book2).Update()
+err := db.Model(book1, book2).Update()
 // UPDATE books AS book SET title = _data.title, text = _data.text
 // FROM (VALUES (1, 'title1', 'text1'), (2, 'title2', 'text2')) AS _data (id, title, text)
 // WHERE book.id = _data.id
@@ -507,14 +516,14 @@ err := db.Model(&book1, &book2).Update()
 Delete book by primary key:
 
 ```go
-err := db.Delete(&book)
+err := db.Delete(book)
 // DELETE FROM "books" WHERE id = 1
 ```
 
 Delete book by title:
 
 ```go
-res, err := db.Model(&book).Where("title = ?title").Delete()
+res, err := db.Model(book).Where("title = ?title").Delete()
 // DELETE FROM "books" WHERE title = 'my title'
 ```
 
@@ -679,7 +688,7 @@ for _, q := range qs {
 // SELECT "profile".* FROM "profiles" AS "profile"
 // WHERE (active IS TRUE) AND (("profile"."user_id") IN ((1)))
 
-var user User
+user := new(User)
 err := db.Model(&user).
     Column("user.*", "Profiles").
     Relation("Profiles", func(q *orm.Query) (*orm.Query, error) {
@@ -716,7 +725,7 @@ err := db.Model(&item).Column("item.*", "Items").First()
 Create index for the table:
 
 ```go
-_, err := db.Model(&Book{}).Exec(`
+_, err := db.Model((*Book)(nil)).Exec(`
     CREATE INDEX CONCURRENTLY books_author_id_idx
     ON ?TableName(author_id)
 `)
@@ -726,7 +735,7 @@ Or:
 
 ```go
 var count int
-_, err := db.Model(&Book{}).QueryOne(pg.Scan(&count), `
+_, err := db.Model((*Book)(nil)).QueryOne(pg.Scan(&count), `
     SELECT count(*)
     FROM ?TableName AS ?TableAlias`
 )
