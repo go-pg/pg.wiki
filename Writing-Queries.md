@@ -1,5 +1,6 @@
 * [Placeholders](#placeholders)
 * [Select](#select)
+* [Join](#join)
 * [CTE and subqueries](#cte-and-subqueries)
 * [Column names](#column-names)
 * [Pagination](#pagination)
@@ -246,6 +247,31 @@ err := db.Model(&Book{}).
     Where("id in (?)", pg.In(ids)).
     Select()
 // SELECT * FROM books WHERE id IN (1, 2, 3)
+```
+
+### Join
+
+Select book and manually join author:
+
+```go
+book := new(Book)
+err := db.Model(book).
+    ColumnExpr("book.*").
+    ColumnExpr("a.id AS author__id, a.name AS author__name").
+    Join("JOIN authors AS a ON a.id = book.author_id").
+    First()
+// SELECT book.*, a.id AS author__id, a.name AS author__name
+// FROM books
+// JOIN authors AS a ON a.id = book.author_id
+// ORDER BY id LIMIT 1
+```
+
+Join conditions can be split using `JoinOn`:
+
+```go
+q.Join("LEFT JOIN authors AS a").
+    JoinOn("a.id = book.author_id").
+    JoinOn("a.active = ?", true)
 ```
 
 ### CTE and subqueries
