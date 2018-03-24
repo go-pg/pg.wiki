@@ -388,10 +388,16 @@ func (f *BookFilter) Filter(q *orm.Query) (*orm.Query, error) {
     if f.AuthorID > 0 {
         q = q.Where("b.author_id = ?", f.AuthorID)
     }
-    q = q.Apply(f.Pager.Paginate)
+
+    f.Pager.MaxLimit = 100 // default max limit is 1000
+    f.Pager.MaxOffset = 100000 // default max offset is 1000000
+
     // f.Pager.GetPage() == 2
     // f.Pager.GetLimit() == 50
     // f.Pager.GetOffset() == 50
+
+    q = q.Apply(f.Pager.Paginate)
+
     return q, nil
 }
 
