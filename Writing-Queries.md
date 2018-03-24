@@ -104,8 +104,8 @@ func Example_placeholders() {
 Select book by primary key:
 
 ```go
-book := Book{Id: 1}
-err := db.Select(&book)
+book := &Book{Id: 1}
+err := db.Select(book)
 // SELECT "book"."id", "book"."title", "book"."text"
 // FROM "books" WHERE id = 1
 ```
@@ -113,7 +113,7 @@ err := db.Select(&book)
 Select only book title and text:
 
 ```go
-err := db.Model(&book).Column("title", "text").Where("id = ?", 1).Select()
+err := db.Model(book).Column("title", "text").Where("id = ?", 1).Select()
 // SELECT "title", "text"
 // FROM "books" WHERE id = 1
 ```
@@ -133,7 +133,7 @@ err := db.Model(&Book{}).
 Select book using `WHERE ... AND ...`:
 
 ```go
-err := db.Model(&book).
+err := db.Model(book).
     Where("id > ?", 100).
     Where("title LIKE ?", "my%").
     Limit(1).
@@ -147,7 +147,7 @@ err := db.Model(&book).
 Select book using `WHERE ... OR ...`:
 
 ```go
-err := db.Model(&book).
+err := db.Model(book).
     Where("id > ?", 100).
     WhereOr("title LIKE ?", "my%").
     Limit(1).
@@ -161,7 +161,7 @@ err := db.Model(&book).
 Select book user `WHERE ... AND (... OR ...)`:
 
 ```go
-err := db.Model(&book).
+err := db.Model(book).
     Where("title LIKE ?", "my%").
     WhereGroup(func(q *orm.Query) (*orm.Query, error) {
         q = q.WhereOr("id = 1").
@@ -178,6 +178,7 @@ err := db.Model(&book).
 Select first 20 books:
 
 ```go
+var books []Book
 err := db.Model(&books).Order("id ASC").Limit(20).Select()
 // SELECT "book"."id", "book"."title", "book"."text"
 // FROM "books"
@@ -365,12 +366,14 @@ err := db.Model(&book).Column("_", "Author").Select()
 
 ### Pagination
 
+Following example assumes request URL query to be `?page=2&limit=50`:
+
 ```go
 var books []Book
 err := db.Model(&books).
     Apply(orm.Pagination(req.URL.Query())).
     Select()
-// SELECT * FROM "books" LIMIT 100
+// SELECT * FROM "books" LIMIT 50 OFFSET 50
 ```
 
 You can also embed `orm.Pager` into your filter:
@@ -386,6 +389,9 @@ func (f *BookFilter) Filter(q *orm.Query) (*orm.Query, error) {
         q = q.Where("b.author_id = ?", f.AuthorID)
     }
     q = q.Apply(f.Pager.Paginate)
+    // f.Pager.GetPage() == 2
+    // f.Pager.GetLimit() == 50
+    // f.Pager.GetOffset() == 50
     return q, nil
 }
 
@@ -397,7 +403,7 @@ var books []Book
 err := db.Model(&books).Apply(filter.Filter).Select()
 // SELECT * FROM books
 // WHERE b.author_id = 10
-// LIMIT 100
+// LIMIT 50 OFFSET 50
 ```
 
 ### Insert
