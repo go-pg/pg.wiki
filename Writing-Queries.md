@@ -114,7 +114,7 @@ Same more explicitly:
 
 ```go
 book := new(Book)
-err := db.Select(book).Where("id = ?", 1)
+err := db.Model(book).Where("id = ?", 1).Select()
 // SELECT "book"."id", "book"."title", "book"."text"
 // FROM "books" WHERE id = 1
 ```
