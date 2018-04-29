@@ -1,10 +1,10 @@
-Models are defined using Go structs which are mapped to PostgreSQL tables. Exported struct fields are mapped to table columns, unexported fields are ignored.
+Models are defined using Go structs which are mapped to PostgreSQL tables. Exported struct fields are mapped to table columns, unexported fields are ignored. Exported field can be ignored using `sql:"-"` tag.
 
-Table name and alias are automatically derived from the struct name by underscoring it. Table name is also pluralized, e.g. struct `Genre` gets table name `genres` and alias `genre`. Default table name can be overrided using `tableName` field:
+Table name and alias are automatically derived from the struct name by underscoring it. Table name is also pluralized, e.g. struct `Genre` gets table name `genres` and alias `genre`. Default table name and alias can be overrided using `tableName` field:
 
 ```go
 type Genre struct {
-	tableName struct{} `sql:"myprefix_genres"`
+	tableName struct{} `sql:"myprefix_genres,alias:g"`
 }
 ```
 
@@ -49,6 +49,10 @@ Column type is derived from Go struct field type, e.g. Go `string` is mapped to 
 In order to use PostgreSQL array you have to add `pg:",array"` [tag to the struct field](https://godoc.org/github.com/go-pg/pg#example-DB-Model-PostgresArrayStructTag) or use [pg.Array wrapper](https://godoc.org/github.com/go-pg/pg#example-Array).
 
 In order to use PostgreSQL Hstore you have to add `pg:",hstore"` [tag to the struct field](https://godoc.org/github.com/go-pg/pg#example-DB-Model-HstoreStructTag) or use [pg.Hstore wrapper](https://godoc.org/github.com/go-pg/pg#example-Hstore).
+
+By default all columns except primary keys are nullable and go-pg marshals Go zero values (empty string, 0, zero time, empty map or slice) as SQL `NULL`. This behavior can be changed using `sql:",notnull"` tag.
+
+Default value for a column can be specified on SQL level using `sql:"default:now()"` tag.
 
 Please *note* that most struct tags in the following example have the same values as the defaults and are included only for demonstration purposes.
 
