@@ -175,6 +175,7 @@ err := db.Model(book).
     WhereGroup(func(q *orm.Query) (*orm.Query, error) {
         q = q.WhereOr("id = 1").
             WhereOr("id = 2")
+	return q, nil
     }).
     Limit(1).
     Select()
