@@ -8,6 +8,8 @@ type Genre struct {
 }
 ```
 
+go-pg returns an error when it encounters unknown column which can be changed using `pg:",discard_unknown_columns"` tag on `tableName` field.
+
 You can also override default function that pluralizes struct name via:
 
 ```go
