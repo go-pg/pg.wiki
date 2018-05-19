@@ -487,7 +487,7 @@ res, err := db.Model(book).Set("title = ?title").Where("id = ?id").Update()
 Update only column "title":
 
 ```go
-res, err := db.Model(book).Column("title").Update()
+res, err := db.Model(book).Column("title").WherePK().Update()
 // UPDATE books SET title = 'my title' WHERE id = 1
 ```
 
