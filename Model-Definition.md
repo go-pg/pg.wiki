@@ -28,8 +28,6 @@ type Genre struct {
 }
 ```
 
-Order of struct fields does not matter with the only exception being primary keys that must be defined before any other fields. Otherwise table relationships can be recognized incorrectly.
-
 Column type is derived from Go struct field type, e.g. Go `string` is mapped to PostgreSQL `text`. Default column type can be overriden with `sql:"type:varchar(255)"` tag.
 
 | Go type               | PostgreSQL type  |
