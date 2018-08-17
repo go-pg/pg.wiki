@@ -260,6 +260,18 @@ err := db.Model((*Book)(nil)).
 // SELECT * FROM books WHERE id IN (1, 2, 3)
 ```
 
+Select books for update
+
+```go
+book := &Book{}
+ids := []int{1, 2, 3}
+err := db.Model(book).
+    Where("id = ?", 1).
+    For("UPDATE").
+    Select()
+// SELECT * FROM books WHERE id  = 1 FOR UPDATE
+```
+
 ### Join
 
 Select book and manually join author:
