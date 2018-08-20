@@ -8,6 +8,14 @@ type Genre struct {
 }
 ```
 
+You can also specify different table name for `SELECT` queries:
+
+```go
+type Genre struct {
+	tableName struct{} `sql:"select:genres_view,alias:g"`
+}
+```
+
 go-pg returns an error when it encounters unknown column which can be changed using `pg:",discard_unknown_columns"` tag on `tableName` struct field.
 
 You can also override default function that pluralizes struct name via:
