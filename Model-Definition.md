@@ -12,9 +12,9 @@ Models are defined using Go structs which are mapped to PostgreSQL tables. Expor
 | sql:",notnull"                                 | Forbids `NULL` value and zero -> NULL conversion.  |
 | sql:",unique"                                  | Causes `CreateTable` to create unique constraint.  |
 | sql:"on_delete:RESTRICT"                       | Overrides `ON DELETE` clause for foreign keys.     |
-| pg:",array"                                    | Enables PostgreSQL array support.                  |
-| pg:",hstore"                                   | Enables PostgreSQL hstore support.                 |
-| pg:",composite"                                | Enables PostgreSQL composite support.              |
+| sql:",array"                                   | Enables PostgreSQL array support.                  |
+| sql:",hstore"                                  | Enables PostgreSQL hstore support.                 |
+| sql:"composite:type_name"                      | Enables PostgreSQL composite support.              |
 | pg:",json_use_number"                          | Uses `json.Decoder.UseNumber` to decode JSON.      |
 | DeletedAt time.Time \`pg:",soft_delete"\`      | Enables soft deletes supports.                     |
 
