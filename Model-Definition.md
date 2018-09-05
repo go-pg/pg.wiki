@@ -77,7 +77,7 @@ type Genre struct {
 	Books []Book `pg:"many2many:book_genres"` // many to many relation
 
 	ParentId  int
-	Subgenres []Genre `pg:"fk:parent_id"` // fk specifies prefix foreign key
+	Subgenres []Genre `pg:"fk:parent_id"` // fk specifies foreign key
 }
 
 type Image struct {
