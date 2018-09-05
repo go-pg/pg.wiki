@@ -1,22 +1,22 @@
 Models are defined using Go structs which are mapped to PostgreSQL tables. Exported struct fields are mapped to table columns, unexported fields are ignored. go-pg recognizes following struct fields tags:
 
-| Tag                                          | Comment                                            |
-| -------------------------------------------- | -------------------------------------------------- |
+| Tag                                            | Comment                                            |
+| ---------------------------------------------- | -------------------------------------------------- |
 | tableName struct{} \`sql:"table_name"\`        | Overrides default table name.                      |
-| tableName struct{} `sql:"alias:table_alias"` | Overrides default table name.                      |
-| tableName struct{} `sql:"select:view_name"`  | Specifies view name to be used for SELECT queries. |
-| sql:"-"                                      | Ignores the field.                                 |
-| sql:"column_name"                            | Overrides default column name.                     |
-| sql:",pk"                                    | Primary key. Multiple primary keys are supported.  |
-| sql:"default:now()"                          | Default value for the column.                      |
-| sql:",notnull"                               | Forbids `NULL` value and zero -> NULL conversion.  |
-| sql:",unique"                                | Causes `CreateTable` to create unique constraint.  |
-| sql:"on_delete:RESTRICT"                     | Overrides `ON DELETE` clause for foreign keys.     |
-| pg:",array"                                  | Enables PostgreSQL array support.                  |
-| pg:",hstore"                                 | Enables PostgreSQL hstore support.                 |
-| pg:",composite"                              | Enables PostgreSQL composite support.              |
-| pg:",json_use_number"                        | Uses `json.Decoder.UseNumber` to decode JSON.      |
-| DeletedAt time.Time pg:",soft_delete"        | Enables soft deletes supports.                     |
+| tableName struct{} \`sql:"alias:table_alias"\` | Overrides default table name.                      |
+| tableName struct{} \`sql:"select:view_name"\`  | Specifies view name to be used for SELECT queries. |
+| sql:"-"                                        | Ignores the field.                                 |
+| sql:"column_name"                              | Overrides default column name.                     |
+| sql:",pk"                                      | Primary key. Multiple primary keys are supported.  |
+| sql:"default:now()"                            | Default value for the column.                      |
+| sql:",notnull"                                 | Forbids `NULL` value and zero -> NULL conversion.  |
+| sql:",unique"                                  | Causes `CreateTable` to create unique constraint.  |
+| sql:"on_delete:RESTRICT"                       | Overrides `ON DELETE` clause for foreign keys.     |
+| pg:",array"                                    | Enables PostgreSQL array support.                  |
+| pg:",hstore"                                   | Enables PostgreSQL hstore support.                 |
+| pg:",composite"                                | Enables PostgreSQL composite support.              |
+| pg:",json_use_number"                          | Uses `json.Decoder.UseNumber` to decode JSON.      |
+| DeletedAt time.Time \`pg:",soft_delete"\`      | Enables soft deletes supports.                     |
 
 Table name and alias are automatically derived from the struct name by underscoring it. Table name is also pluralized, e.g. struct `Genre` gets table name `genres` and alias `genre`. Default table name and alias can be overrided using `tableName` field:
 
