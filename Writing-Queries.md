@@ -460,7 +460,7 @@ err := db.Model(book1, book2).Insert()
 Select existing book by name or create new book:
 
 ```go
-err := db.Model(book).
+_, err := db.Model(book).
     Where("title = ?title").
     OnConflict("DO NOTHING"). // optional
     SelectOrInsert()
