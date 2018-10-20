@@ -799,6 +799,6 @@ Or:
 var count int
 _, err := db.Model((*Book)(nil)).QueryOne(pg.Scan(&count), `
     SELECT count(*)
-    FROM ?TableName AS ?TableAlias`
-)
+    FROM ?TableName AS ?TableAlias
+`)
 ```
