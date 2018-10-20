@@ -734,7 +734,7 @@ db := connect()
 defer db.Close()
 
 // Register many to many model so ORM can better recognize m2m relation.
-orm.Tables.Register((*ItemToItem)(nil))
+orm.RegisterTable((*ItemToItem)(nil))
 
 models := []interface{}{
   (*Item)(nil),
