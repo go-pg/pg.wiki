@@ -474,7 +474,7 @@ Insert new book or update existing one:
 ```go
 _, err := db.Model(book).
     OnConflict("(id) DO UPDATE").
-    Set("title = ?title").
+    Set("title = EXCLUDED.title").
     Insert()
 // INSERT INTO "books" ("id", "title") VALUES (100, 'my title')
 // ON CONFLICT (id) DO UPDATE SET title = 'title version #1'
