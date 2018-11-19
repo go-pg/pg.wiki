@@ -59,7 +59,7 @@ func NewDB() *pg.DB {
 	// Environment variables can be set via app.yaml
 	if appengine.IsDevAppServer() {
 		return pg.Connect(&pg.Options{
-			Addr:     os.Getenv("LOCALSQL_HOST")+ ":"+os.Getenv("LOCALSQL_PORT"),
+			Addr:     os.Getenv("LOCALSQL_HOST")+":"+os.Getenv("LOCALSQL_PORT"),
 			User:     os.Getenv("LOCALSQL_USER"),
 			Password: os.Getenv("LOCALSQL_PASS"),
 			Database: os.Getenv("LOCALSQL_NAME"),
