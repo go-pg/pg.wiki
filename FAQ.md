@@ -12,7 +12,20 @@ db.OnQueryProcessed(func(event *pg.QueryProcessedEvent) {
 	log.Printf("%s %s", time.Since(event.StartTime), query)
 })
 ```
+Or for newer go-pg versions:
 
+```go
+type dbLogger struct { }
+
+func (d dbLogger) BeforeQuery(q *pg.QueryEvent) {}
+
+func (d dbLogger) AfterQuery(q *pg.QueryEvent) {
+	fmt.Println(q.FormattedQuery())
+}
+
+DB = pg.Connect(&pg.Options{...})
+DB.AddQueryHook(dbLogger{})
+```
 Or you can configure PostgreSQL to log every query by adding following lines to your postgresql.conf (usually /etc/postgresql/9.5/main/postgresql.conf):
 
 ```
