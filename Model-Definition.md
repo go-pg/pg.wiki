@@ -3,7 +3,7 @@ Models are defined using Go structs which are mapped to PostgreSQL tables. Expor
 | Tag                                            | Comment                                            |
 | ---------------------------------------------- | -------------------------------------------------- |
 | tableName struct{} \`sql:"table_name"\`        | Overrides default table name.                      |
-| tableName struct{} \`sql:"alias:table_alias"\` | Overrides default table name.                      |
+| tableName struct{} \`sql:"alias:table_alias"\` | Overrides default table alias name.                      |
 | tableName struct{} \`sql:"select:view_name"\`  | Specifies view name to be used for SELECT queries. |
 | sql:"-"                                        | Ignores the field.                                 |
 | sql:"column_name"                              | Overrides default column name.                     |
