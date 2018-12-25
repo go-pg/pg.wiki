@@ -219,7 +219,7 @@ count, err := db.Model(&books).Limit(20).SelectAndCountEstimate(100000)
 // SELECT "book"."id", "book"."title", "book"."text"
 // FROM "books" LIMIT 20
 //
-// EXPLAIN SELECT 2147483647 FROM "books"
+// EXPLAIN SELECT '_go_pg_placeholder' FROM "books"
 // SELECT count(*) FROM "books"
 ```
 
