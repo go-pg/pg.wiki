@@ -23,9 +23,10 @@ func (d dbLogger) AfterQuery(q *pg.QueryEvent) {
 	fmt.Println(q.FormattedQuery())
 }
 
-DB = pg.Connect(&pg.Options{...})
-DB.AddQueryHook(dbLogger{})
+db := pg.Connect(&pg.Options{...})
+db.AddQueryHook(dbLogger{})
 ```
+
 Or you can configure PostgreSQL to log every query by adding following lines to your postgresql.conf (usually /etc/postgresql/9.5/main/postgresql.conf):
 
 ```
