@@ -7,6 +7,7 @@ Models are defined using Go structs which are mapped to PostgreSQL tables. Expor
 | tableName struct{} \`sql:"select:view_name"\`  | Specifies view name to be used for SELECT queries. |
 | sql:"-"                                        | Ignores the field.                                 |
 | sql:"column_name"                              | Overrides default column name.                     |
+| sql:"alias:alt_name"                           | Alternative column name.                           |
 | sql:",pk"                                      | Primary key. Multiple primary keys are supported.  |
 | sql:",nopk"                                    | Not a primary key.                                 |
 | sql:"default:now()"                            | Default value for the column.                      |
