@@ -3,18 +3,6 @@
 You can setup query logger like this:
 
 ```go
-db.OnQueryProcessed(func(event *pg.QueryProcessedEvent) {
-	query, err := event.FormattedQuery()
-	if err != nil {
-		panic(err)
-	}
-
-	log.Printf("%s %s", time.Since(event.StartTime), query)
-})
-```
-Or for newer go-pg versions:
-
-```go
 type dbLogger struct { }
 
 func (d dbLogger) BeforeQuery(q *pg.QueryEvent) {}
