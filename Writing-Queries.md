@@ -533,11 +533,27 @@ err := db.Delete(book)
 // DELETE FROM "books" WHERE id = 1
 ```
 
+The same but more explicitly:
+
+```go
+res, err := db.Model(book).WherePK().Delete()
+// DELETE FROM "books" WHERE id = 1
+```
+
 Delete book by title:
 
 ```go
 res, err := db.Model(book).Where("title = ?title").Delete()
 // DELETE FROM "books" WHERE title = 'my title'
+```
+
+Delete multiple books:
+
+```go
+books := []Book{} // slice of books with ids
+
+res, err := db.Model(&books).WherePK().Delete()
+// DELETE FROM "books" WHERE id IN (1, 2, 3)
 ```
 
 ### Has one
