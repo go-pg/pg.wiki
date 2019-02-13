@@ -1,3 +1,5 @@
+*Note*: starting from v8 all hooks accept `context.Context` as the first argument.
+
 Models support optional hooks that accept `orm.DB` interface which value can be either `*pg.DB` or `*pg.Tx`.
 
 ```go
