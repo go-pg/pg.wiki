@@ -17,5 +17,5 @@
   * [Executing custom queries](https://github.com/go-pg/pg/wiki/Writing-Queries#executing-custom-queries)
 * [FAQ](https://github.com/go-pg/pg/wiki/FAQ)
   * [How can I view/log queries this library generates?](https://github.com/go-pg/pg/wiki/FAQ#how-can-i-viewlog-queries-this-library-generates)
-  * [How to connect to Google SQL using proxy?](https://github.com/go-pg/pg/wiki/FAQ#how-to-connect-to-google-sql-using-proxy)
+  * [How to connect to Google SQL using proxy?](https://github.com/go-pg/pg/wiki/FAQ#how-to-connect-to-google-cloud-sql-using-proxy)
   * [Why go-pg?](https://github.com/go-pg/pg/wiki/FAQ#why-go-pg)
