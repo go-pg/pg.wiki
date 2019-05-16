@@ -13,6 +13,7 @@ Models are defined using Go structs which are mapped to PostgreSQL tables. Expor
 | sql:"default:now()"                            | Default value for the column.                      |
 | sql:",notnull"                                 | Forbids `NULL` value and zero -> NULL conversion.  |
 | sql:",unique"                                  | Causes `CreateTable` to create unique constraint.  |
+| sql:",unique:group_name"                       | Same for a group of columns.                       |
 | sql:"on_delete:RESTRICT"                       | Overrides `ON DELETE` clause for foreign keys.     |
 | sql:",array"                                   | Enables PostgreSQL array support.                  |
 | sql:",hstore"                                  | Enables PostgreSQL hstore support.                 |
