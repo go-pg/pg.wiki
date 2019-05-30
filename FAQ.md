@@ -1,7 +1,6 @@
 ### How to check connection health?
 
-go
-```
+```go
 _, err := db.Exec("SELECT 1")
 if err != nil {
 	fmt.Println("PostgreSQL is down")
