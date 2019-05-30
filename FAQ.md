@@ -1,4 +1,4 @@
-### How can I check connection health?
+### How to check connection health?
 
 go
 ```
