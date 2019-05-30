@@ -1,3 +1,13 @@
+### How can I check connection health?
+
+go
+```
+_, err := db.Exec("SELECT 1")
+if err != nil {
+	fmt.Println("PostgreSQL is down")
+}
+```
+
 ### How can I view/log queries this library generates?
 
 You can setup query logger like this:
