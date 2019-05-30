@@ -335,7 +335,7 @@ Same query using subquery in select:
 ```go
 authorBooks := db.Model((*Book)(nil)).Where("author_id = ?", 1)
 
-err := db.Model(nil).TableExpr("(?)", author_books).Select(&books)
+err := db.Model(nil).TableExpr("(?)", authorBooks).Select(&books)
 // SELECT * FROM (
 //   SELECT "book"."id", "book"."title", "book"."text"
 //   FROM "books" AS "book" WHERE (author_id = 1)
