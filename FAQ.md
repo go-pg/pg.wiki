@@ -8,7 +8,7 @@ if err != nil {
 }
 ```
 
-### How can I view/log queries this library generates?
+### How to view queries this library generates?
 
 You can setup query logger like this:
 
