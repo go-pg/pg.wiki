@@ -1,49 +1,53 @@
-*Note*: starting from v8 all hooks accept `context.Context` as the first argument.
-
-Models support optional hooks that accept `orm.DB` interface which value can be either `*pg.DB` or `*pg.Tx`.
+Models support optional hooks that are called before and after select, insert, update, and delete queries.
 
 ```go
-// AfterQuery is called after the model is loaded from database.
-func (b *Book) AfterQuery(c context.Context, db orm.DB) error {
-    return updateBookCache(b)
-}
+type Book struct{}
 
-// BeforeSelectQuery is called before Select query is executed.
-func (*Book) BeforeSelectQuery(c context.Context, db orm.DB, q *orm.Query) (*orm.Query, error) {
+var _ orm.BeforeSelectHook = (*Book)(nil)
+var _ orm.AfterSelectHook = (*Book)(nil)
+var _ orm.BeforeInsertHook = (*Book)(nil)
+var _ orm.AfterInsertHook = (*Book)(nil)
+var _ orm.BeforeUpdateHook = (*Book)(nil)
+var _ orm.AfterUpdateHook = (*Book)(nil)
+var _ orm.BeforeDeleteHook = (*Book)(nil)
+var _ orm.AfterDeleteHook = (*Book)(nil)
+
+// BeforeSelect is called before Select query is executed.
+func (*Book) BeforeSelectQuery(q *orm.Query) (*orm.Query, error) {
     q = q.Where("?TableAlias.deleted_at IS NULL")
     return q, nil
 }
 
 // AfterSelect is called after the model and all its relations (e.g. has one)
 // are loaded from database.
-func (b *Book) AfterSelect(c context.Context, db orm.DB) error {
-    return updateBookCache(b)
+func (b *Book) AfterSelect(q *orm.Query) (*orm.Query, error) {
+    return q, updateBookCache(b)
 }
 
-func (b *Book) BeforeInsert(c context.Context, db orm.DB) error {
+func (b *Book) BeforeInsert(q *orm.Query) (*orm.Query, error) {
     if b.CreatedAt.IsZero() {
         b.CreatedAt = time.Now()
     }
-    return nil
+    return q, nil
 }
 
-func (b *Book) AfterInsert(c context.Context, db orm.DB) error {
-    return updateBookCache(b)
+func (b *Book) AfterInsert(q *orm.Query) (*orm.Query, error) {
+    return q, updateBookCache(b)
 }
 
-func (b *Book) BeforeUpdate(c context.Context, db orm.DB) error {
-   return nil
+func (b *Book) BeforeUpdate(q *orm.Query) (*orm.Query, error) {
+   return q, nil
 }
 
-func (b *Book) AfterUpdate(c context.Context, db orm.DB) error {
-   return nil
+func (b *Book) AfterUpdate(q *orm.Query) (*orm.Query, error) {
+   return q, nil
 }
 
-func (b *Book) BeforeDelete(c context.Context, db orm.DB) error {
-   return nil
+func (b *Book) BeforeDelete(q *orm.Query) (*orm.Query, error) {
+   return q, nil
 }
 
-func (b *Book) AfterDelete(c context.Context, db orm.DB) error {
-   return nil
+func (b *Book) AfterDelete(q *orm.Query) (*orm.Query, error) {
+   return q, nil
 }
 ```
