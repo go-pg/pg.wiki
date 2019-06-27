@@ -14,7 +14,6 @@ var _ orm.AfterDeleteHook = (*Book)(nil)
 
 // BeforeSelect is called before Select query is executed.
 func (*Book) BeforeSelectQuery(q *orm.Query) (*orm.Query, error) {
-    q = q.Where("?TableAlias.deleted_at IS NULL")
     return q, nil
 }
 
