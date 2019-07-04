@@ -1,7 +1,7 @@
 Install:
 
 ```shell
-go get -u github.com/go-pg/pg
+go get -u github.com/go-pg/pg/v9
 ```
 
 * [Model definition](https://github.com/go-pg/pg/wiki/Model-Definition)
