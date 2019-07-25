@@ -1,7 +1,7 @@
-Install:
+go-pg requires Go version with [Modules](https://github.com/golang/go/wiki/Modules) support and uses import versioning:
 
 ```shell
-go get -u github.com/go-pg/pg/v9
+go get github.com/go-pg/pg/v9
 ```
 
 * [Model definition](https://github.com/go-pg/pg/wiki/Model-Definition)
