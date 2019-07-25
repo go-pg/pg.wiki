@@ -11,13 +11,14 @@ Models are defined using Go structs which are mapped to PostgreSQL tables. Expor
 | sql:",pk"                                      | Primary key. Multiple primary keys are supported.  |
 | sql:",nopk"                                    | Not a primary key.                                 |
 | sql:"default:now()"                            | Default value for the column.                      |
-| sql:",notnull"                                 | Forbids `NULL` value and zero -> NULL conversion.  |
+| sql:",notnull"                                 | Adds `NOT NULL` SQL constraint.                    |
 | sql:",unique"                                  | Causes `CreateTable` to create unique constraint.  |
 | sql:",unique:group_name"                       | Same for a group of columns.                       |
 | sql:"on_delete:RESTRICT"                       | Overrides `ON DELETE` clause for foreign keys.     |
 | sql:",array"                                   | Enables PostgreSQL array support.                  |
 | sql:",hstore"                                  | Enables PostgreSQL hstore support.                 |
 | sql:"composite:type_name"                      | Enables PostgreSQL composite support.              |
+| pg:",usezero"                                  | Disables marsha;ling Go zero values as SQL `NULL`. |
 | pg:",json_use_number"                          | Uses `json.Decoder.UseNumber` to decode JSON.      |
 | DeletedAt time.Time \`pg:",soft_delete"\`      | Enables soft deletes supports.                     |
 
