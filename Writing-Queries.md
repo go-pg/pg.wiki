@@ -347,7 +347,7 @@ err := db.Model(nil).TableExpr("(?)", authorBooks).Select(&books)
 Select book and associated author:
 
 ```go
-err := db.Model(book).Column("Author").Select()
+err := db.Model(book).Relation("Author").Select()
 // SELECT
 //   "book"."id", "book"."title", "book"."text",
 //   "author"."id" AS "author__id", "author"."name" AS "author__name"
@@ -359,7 +359,7 @@ err := db.Model(book).Column("Author").Select()
 Select book id and associated author id:
 
 ```go
-err := db.Model(book).Column("book.id", "Author.id").Select()
+err := db.Model(book).Column("book.id").Relation("Author.id").Select()
 // SELECT "book"."id", "author"."id" AS "author__id"
 // FROM "books"
 // LEFT JOIN "users" AS "author" ON "author"."id" = "book"."author_id"
@@ -369,7 +369,7 @@ err := db.Model(book).Column("book.id", "Author.id").Select()
 Select book and join author without selecting it:
 
 ```go
-err := db.Model(book).Column("Author._").Select()
+err := db.Model(book).Relation("Author._").Select()
 // SELECT "book"."id"
 // FROM "books"
 // LEFT JOIN "users" AS "author" ON "author"."id" = "book"."author_id"
@@ -379,7 +379,7 @@ err := db.Model(book).Column("Author._").Select()
 Join and select book author without selecting book:
 
 ```go
-err := db.Model(book).Column("_", "Author").Select()
+err := db.Model(book).Column("_").Relation("Author").Select()
 // SELECT "author"."id" AS "author__id", "author"."name" AS "author__name"
 // FROM "books"
 // LEFT JOIN "users" AS "author" ON "author"."id" = "book"."author_id"
@@ -601,7 +601,8 @@ for _, q := range qs {
 
 var users []User
 err := db.Model(&users).
-    Column("user.*", "Profile").
+    Column("user.*").
+    Relation("Profile").
     Select()
 if err != nil {
     panic(err)
@@ -661,7 +662,8 @@ for _, q := range qs {
 
 var users []User
 err := db.Model(&users).
-    Column("user.*", "Profile").
+    Column("user.*").
+    Relation("Profile").
     Select()
 if err != nil {
     panic(err)
@@ -719,7 +721,7 @@ for _, q := range qs {
 
 user := new(User)
 err := db.Model(&user).
-    Column("user.*", "Profiles").
+    Column("user.*").
     Relation("Profiles", func(q *orm.Query) (*orm.Query, error) {
         return q.Where("active IS TRUE"), nil
     }).
@@ -733,7 +735,7 @@ fmt.Println(user.Id, user.Name, user.Profiles[0], user.Profiles[1])
 
 ### Has many to many
 
-Following example selects one item and all subitems using itermediary `item_to_items` table.
+Following example selects one item and all subitems using intermediary `item_to_items` table.
 
 ```go
 type Item struct {
@@ -788,7 +790,7 @@ for _, v := range values {
 // WHERE ("item"."id" = "item_to_items"."sub_id")
 
 var item Item
-err := db.Model(&item).Column("item.*", "Items").First()
+err := db.Model(&item).Column("item.*").Relation("Items").First()
 if err != nil {
   panic(err)
 }
