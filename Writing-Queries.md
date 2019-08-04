@@ -720,7 +720,7 @@ for _, q := range qs {
 // WHERE (active IS TRUE) AND (("profile"."user_id") IN ((1)))
 
 user := new(User)
-err := db.Model(&user).
+err := db.Model(user).
     Column("user.*").
     Relation("Profiles", func(q *orm.Query) (*orm.Query, error) {
         return q.Where("active IS TRUE"), nil
