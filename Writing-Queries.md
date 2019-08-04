@@ -807,7 +807,7 @@ Create index for the table:
 ```go
 _, err := db.Model((*Book)(nil)).Exec(`
     CREATE INDEX CONCURRENTLY books_author_id_idx
-    ON ?TableName(author_id)
+    ON ?TableName (author_id)
 `)
 ```
 
