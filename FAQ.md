@@ -119,7 +119,7 @@ func NewDB() *pg.DB {
     go-pg:
 
     ```go
-    db.Model(&books).Column("book.*", "Author").Limit(100).Select()
+    db.Model(&books).Column("book.*").Relation("Author").Limit(100).Select()
     ```
 
     ```sql
@@ -150,7 +150,7 @@ func NewDB() *pg.DB {
     go-pg:
 
     ```go
-    db.Model(&books).Column("book.*", "Translations").Limit(100).Select()
+    db.Model(&books).Column("book.*").Relation("Translations").Limit(100).Select()
     ```
 
     ```sql
@@ -182,7 +182,7 @@ func NewDB() *pg.DB {
     go-pg:
 
     ```go
-    db.Model(&books).Column("book.*", "Genres").Limit(100).Select()
+    db.Model(&books).Column("book.*").Relation("Genres").Limit(100).Select()
     ```
 
     ```sql
