@@ -393,16 +393,16 @@ Following example assumes request URL query to be `?page=2&limit=50`:
 ```go
 var books []Book
 err := db.Model(&books).
-    Apply(urlvalues.Pagination(req.URL.Query())).
+    Apply(urlfilter.Pagination(req.URL.Query())).
     Select()
 // SELECT * FROM "books" LIMIT 50 OFFSET 50
 ```
 
-You can also embed `urlvalues.Pager` into your filter:
+You can also embed `urlfilter.Pager` into your filter:
 
 ```go
 type BookFilter struct {
-    urlvalues.Pager
+    urlfilter.Pager
     AuthorID int64
 }
 
