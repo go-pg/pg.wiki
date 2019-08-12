@@ -391,9 +391,11 @@ err := db.Model(book).Column("_").Relation("Author").Select()
 Following example assumes request URL query to be `?page=2&limit=50`:
 
 ```go
+values := urlfilter.Values(req.URL.Query())
+
 var books []Book
 err := db.Model(&books).
-    Apply(urlfilter.Pagination(req.URL.Query())).
+    Apply(urlfilter.Pagination(values)).
     Select()
 // SELECT * FROM "books" LIMIT 50 OFFSET 50
 ```
@@ -424,7 +426,7 @@ func (f *BookFilter) Filters(q *orm.Query) (*orm.Query, error) {
 }
 
 var filter BookFilter
-filter.Pager.SetQuery(req.URL.Query())
+filter.Pager.SetQuery(values)
 filter.AuthorID = 10
 
 var books []Book
