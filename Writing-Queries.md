@@ -393,20 +393,20 @@ Following example assumes request URL query to be `?page=2&limit=50`:
 ```go
 var books []Book
 err := db.Model(&books).
-    Apply(orm.Pagination(req.URL.Query())).
+    Apply(urlvalues.Pagination(req.URL.Query())).
     Select()
 // SELECT * FROM "books" LIMIT 50 OFFSET 50
 ```
 
-You can also embed `orm.Pager` into your filter:
+You can also embed `urlvalues.Pager` into your filter:
 
 ```go
 type BookFilter struct {
-    orm.Pager
+    urlvalues.Pager
     AuthorID int64
 }
 
-func (f *BookFilter) Filter(q *orm.Query) (*orm.Query, error) {
+func (f *BookFilter) Filters(q *orm.Query) (*orm.Query, error) {
     if f.AuthorID > 0 {
         q = q.Where("b.author_id = ?", f.AuthorID)
     }
@@ -424,11 +424,11 @@ func (f *BookFilter) Filter(q *orm.Query) (*orm.Query, error) {
 }
 
 var filter BookFilter
-filter.Pager.SetURLValues(req.URL.Query())
+filter.Pager.SetQuery(req.URL.Query())
 filter.AuthorID = 10
 
 var books []Book
-err := db.Model(&books).Apply(filter.Filter).Select()
+err := db.Model(&books).Apply(filter.Filters).Select()
 // SELECT * FROM books
 // WHERE b.author_id = 10
 // LIMIT 50 OFFSET 50
