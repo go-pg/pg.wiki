@@ -5,6 +5,7 @@ Models are defined using Go structs which are mapped to PostgreSQL tables. Expor
 | tableName struct{} \`sql:"table_name"\`        | Overrides default table name.                      |
 | tableName struct{} \`sql:"alias:table_alias"\` | Overrides default table alias name.                |
 | tableName struct{} \`sql:"select:view_name"\`  | Specifies view name to be used for SELECT queries. |
+| tableName struct{} \`pg:",discard_unknown_columns"\`                  | Ignore column if it's not defined on the table.    |
 | sql:"-"                                        | Ignores the field.                                 |
 | sql:"column_name"                              | Overrides default column name.                     |
 | sql:"alias:alt_name"                           | Alternative column name.                           |
@@ -20,7 +21,6 @@ Models are defined using Go structs which are mapped to PostgreSQL tables. Expor
 | sql:"composite:type_name"                      | Enables PostgreSQL composite support.              |
 | pg:", use_zero"                                 | Disables marshaling Go zero values as SQL `NULL`. |
 | pg:",json_use_number"                          | Uses `json.Decoder.UseNumber` to decode JSON.      |
-| pg:",discard_unknown_columns"                  | Ignore column if it's not defined on the table.    |
 | pg:"many2many:<join table name>"               | Adds a join expression.                            |
 | DeletedAt time.Time \`pg:",soft_delete"\`      | Enables soft deletes supports.                     |
 
