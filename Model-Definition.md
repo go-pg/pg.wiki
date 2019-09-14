@@ -21,6 +21,7 @@ Models are defined using Go structs which are mapped to PostgreSQL tables. Expor
 | pg:", use_zero"                                 | Disables marshaling Go zero values as SQL `NULL`. |
 | pg:",json_use_number"                          | Uses `json.Decoder.UseNumber` to decode JSON.      |
 | pg:",discard_unknown_columns"                  | Ignore column if it's not defined on the table.    |
+| pg:"many2many:<join table name>"               | Adds a join expression.                            |
 | DeletedAt time.Time \`pg:",soft_delete"\`      | Enables soft deletes supports.                     |
 
 Table name and alias are automatically derived from the struct name by underscoring it. Table name is also pluralized, e.g. struct `Genre` gets table name `genres` and alias `genre`. Default table name and alias can be overrided using `tableName` field:
