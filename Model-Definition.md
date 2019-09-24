@@ -2,24 +2,24 @@ Models are defined using Go structs which are mapped to PostgreSQL tables. Expor
 
 | Tag                                            | Comment                                            |
 | ---------------------------------------------- | -------------------------------------------------- |
-| tableName struct{} \`sql:"table_name"\`        | Overrides default table name.                      |
-| tableName struct{} \`sql:"alias:table_alias"\` | Overrides default table alias name.                |
-| tableName struct{} \`sql:"select:view_name"\`  | Specifies view name to be used for SELECT queries. |
+| tableName struct{} \`pg:"table_name"\`         | Overrides default table name.                      |
+| tableName struct{} \`pg:"alias:table_alias"\`  | Overrides default table alias name.                |
+| tableName struct{} \`pg:"select:view_name"\`   | Specifies view name to be used for SELECT queries. |
 | tableName struct{} \`pg:",discard_unknown_columns"\`                  | Ignore column if it's not defined on the table.    |
-| sql:"-"                                        | Ignores the field.                                 |
-| sql:"column_name"                              | Overrides default column name.                     |
-| sql:"alias:alt_name"                           | Alternative column name.                           |
-| sql:",pk"                                      | Primary key. Multiple primary keys are supported.  |
-| sql:",nopk"                                    | Not a primary key.                                 |
-| sql:"default:now()"                            | Default value for the column.                      |
-| sql:",notnull"                                 | Adds `NOT NULL` SQL constraint.                    |
-| sql:",unique"                                  | Causes `CreateTable` to create unique constraint.  |
-| sql:",unique:group_name"                       | Same for a group of columns.                       |
-| sql:"on_delete:RESTRICT"                       | Overrides `ON DELETE` clause for foreign keys.     |
-| sql:",array"                                   | Enables PostgreSQL array support.                  |
-| sql:",hstore"                                  | Enables PostgreSQL hstore support.                 |
-| sql:"composite:type_name"                      | Enables PostgreSQL composite support.              |
-| pg:", use_zero"                                 | Disables marshaling Go zero values as SQL `NULL`. |
+| pg:"-"                                         | Ignores the field.                                 |
+| pg:"column_name"                               | Overrides default column name.                     |
+| pg:"alias:alt_name"                            | Alternative column name.                           |
+| pg:",pk"                                       | Primary key. Multiple primary keys are supported.  |
+| pg:",nopk"                                     | Not a primary key.                                 |
+| pg:"default:now()"                             | Default value for the column.                      |
+| pg:",notnull"                                  | Adds `NOT NULL` SQL constraint.                    |
+| pg:",unique"                                   | Causes `CreateTable` to create unique constraint.  |
+| pg:",unique:group_name"                        | Same for a group of columns.                       |
+| pg:"on_delete:RESTRICT"                        | Overrides `ON DELETE` clause for foreign keys.     |
+| pg:",array"                                    | Enables PostgreSQL array support.                  |
+| pg:",hstore"                                   | Enables PostgreSQL hstore support.                 |
+| pg:"composite:type_name"                       | Enables PostgreSQL composite support.              |
+| pg:", use_zero"                                | Disables marshaling Go zero values as SQL `NULL`. |
 | pg:",json_use_number"                          | Uses `json.Decoder.UseNumber` to decode JSON.      |
 | pg:"many2many:<join table name>"               | Adds a join expression.                            |
 | DeletedAt time.Time \`pg:",soft_delete"\`      | Enables soft deletes supports.                     |
@@ -28,7 +28,7 @@ Table name and alias are automatically derived from the struct name by underscor
 
 ```go
 type Genre struct {
-	tableName struct{} `sql:"myprefix_genres,alias:g"`
+	tableName struct{} `pg:"myprefix_genres,alias:g"`
 }
 ```
 
@@ -36,7 +36,7 @@ You can also specify different table name for `SELECT` queries:
 
 ```go
 type Genre struct {
-	tableName struct{} `sql:"select:genres_view,alias:g"`
+	tableName struct{} `pg:"select:genres_view,alias:g"`
 }
 ```
 
@@ -56,11 +56,11 @@ Column name is derived from the struct field name by underscoring it, e.g. struc
 
 ```go
 type Genre struct {
-    Id int `sql:"pk_id"`
+    Id int `pg:"pk_id"`
 }
 ```
 
-Column type is derived from Go struct field type, e.g. Go `string` is mapped to PostgreSQL `text`. Default column type can be overriden with `sql:"type:varchar(255)"` tag.
+Column type is derived from Go struct field type, e.g. Go `string` is mapped to PostgreSQL `text`. Default column type can be overriden with `pg:"type:varchar(255)"` tag.
 
 | Go type               | PostgreSQL type  |
 |-----------------------|------------------|
@@ -78,13 +78,13 @@ Column type is derived from Go struct field type, e.g. Go `string` is mapped to 
 | net.IP                | inet             |
 | net.IPNet             | cidr             |
 
-In order to use PostgreSQL array you have to add `sql:",array"` [tag to the struct field](https://godoc.org/github.com/go-pg/pg#example-DB-Model-PostgresArrayStructTag) or use [pg.Array wrapper](https://godoc.org/github.com/go-pg/pg#example-Array).
+In order to use PostgreSQL array you have to add `pg:",array"` [tag to the struct field](https://godoc.org/github.com/go-pg/pg#example-DB-Model-PostgresArrayStructTag) or use [pg.Array wrapper](https://godoc.org/github.com/go-pg/pg#example-Array).
 
 In order to use PostgreSQL Hstore you have to add `pg:",hstore"` [tag to the struct field](https://godoc.org/github.com/go-pg/pg#example-DB-Model-HstoreStructTag) or use [pg.Hstore wrapper](https://godoc.org/github.com/go-pg/pg#example-Hstore).
 
-By default all columns except primary keys are nullable and go-pg marshals Go zero values (empty string, 0, zero time, empty map or slice) as SQL `NULL`. This behavior can be changed using `sql:",notnull"` tag.
+By default all columns except primary keys are nullable and go-pg marshals Go zero values (empty string, 0, zero time, empty map or slice) as SQL `NULL`. This behavior can be changed using `pg:",notnull"` tag.
 
-Default value for a column can be specified on SQL level using `sql:"default:now()"` tag.
+Default value for a column can be specified on SQL level using `pg:"default:now()"` tag.
 
 Please *note* that most struct tags in the following example have the same values as the defaults and are included only for demonstration purposes.
 
@@ -92,11 +92,11 @@ Please *note* that most struct tags in the following example have the same value
 type Genre struct {
 	// tableName is an optional field that specifies custom table name and alias.
 	// By default go-pg generates table name and alias from struct name.
-	tableName struct{} `sql:"genres,alias:genre"` // default values are the same
+	tableName struct{} `pg:"genres,alias:genre"` // default values are the same
 
 	Id     int // Id is automatically detected as primary key
 	Name   string
-	Rating int `sql:"-"` // - is used to ignore field
+	Rating int `pg:"-"` // - is used to ignore field
 
 	Books []Book `pg:"many2many:book_genres"` // many to many relation
 
@@ -111,7 +111,7 @@ type Image struct {
 
 type Author struct {
 	ID    int     // both "Id" and "ID" are detected as primary key
-	Name  string  `sql:",unique"`
+	Name  string  `pg:",unique"`
 	Books []*Book // has many relation
 
 	AvatarId int
@@ -123,11 +123,11 @@ func (a Author) String() string {
 }
 
 type BookGenre struct {
-	tableName struct{} `sql:"alias:bg"` // custom table alias
+	tableName struct{} `pg:"alias:bg"` // custom table alias
 
-	BookId  int `sql:",pk"` // pk tag is used to mark field as primary key
+	BookId  int `pg:",pk"` // pk tag is used to mark field as primary key
 	Book    *Book
-	GenreId int `sql:",pk"`
+	GenreId int `pg:",pk"`
 	Genre   *Genre
 
 	Genre_Rating int // belongs to and is copied to Genre model
@@ -140,7 +140,7 @@ type Book struct {
 	Author    Author // has one relation
 	EditorID  int
 	Editor    *Author   // has one relation
-	CreatedAt time.Time `sql:"default:now()"`
+	CreatedAt time.Time `pg:"default:now()"`
 	UpdatedAt time.Time
 
 	Genres       []Genre       `pg:"many2many:book_genres"` // many to many relation
@@ -165,12 +165,12 @@ type BookWithCommentCount struct {
 }
 
 type Translation struct {
-	tableName struct{} `sql:",alias:tr"` // custom table alias
+	tableName struct{} `pg:",alias:tr"` // custom table alias
 
 	Id     int
-	BookId int    `sql:"unique:book_id_lang"`
+	BookId int    `pg:"unique:book_id_lang"`
 	Book   *Book  // has one relation
-	Lang   string `sql:"unique:book_id_lang"`
+	Lang   string `pg:"unique:book_id_lang"`
 
 	Comments []Comment `pg:",polymorphic:trackable_"` // has many polymorphic relation
 }
