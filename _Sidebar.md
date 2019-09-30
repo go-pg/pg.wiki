@@ -6,7 +6,6 @@
   * [Join](https://github.com/go-pg/pg/wiki/Writing-Queries#join)
   * [CTE and subqueries](https://github.com/go-pg/pg/wiki/Writing-Queries#cte-and-subqueries)
   * [Column names](https://github.com/go-pg/pg/wiki/Writing-Queries#column-names)
-  * [Pagination](https://github.com/go-pg/pg/wiki/Writing-Queries#pagination)
   * [Insert](https://github.com/go-pg/pg/wiki/Writing-Queries#insert)
   * [Update](https://github.com/go-pg/pg/wiki/Writing-Queries#update)
   * [Delete](https://github.com/go-pg/pg/wiki/Writing-Queries#delete)
