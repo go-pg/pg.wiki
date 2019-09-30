@@ -3,7 +3,6 @@
 * [Join](#join)
 * [CTE and subqueries](#cte-and-subqueries)
 * [Column names](#column-names)
-* [Pagination](#pagination)
 * [Insert](#insert)
 * [Update](#update)
 * [Delete](#delete)
@@ -384,56 +383,6 @@ err := db.Model(book).Column("_").Relation("Author").Select()
 // FROM "books"
 // LEFT JOIN "users" AS "author" ON "author"."id" = "book"."author_id"
 // WHERE id = 1
-```
-
-### Pagination
-
-Following example assumes request URL query to be `?page=2&limit=50`:
-
-```go
-values := urlfilter.Values(req.URL.Query())
-
-var books []Book
-err := db.Model(&books).
-    Apply(urlfilter.Pagination(values)).
-    Select()
-// SELECT * FROM "books" LIMIT 50 OFFSET 50
-```
-
-You can also embed `urlfilter.Pager` into your filter:
-
-```go
-type BookFilter struct {
-    urlfilter.Pager
-    AuthorID int64
-}
-
-func (f *BookFilter) Filters(q *orm.Query) (*orm.Query, error) {
-    if f.AuthorID > 0 {
-        q = q.Where("b.author_id = ?", f.AuthorID)
-    }
-
-    f.Pager.MaxLimit = 100 // default max limit is 1000
-    f.Pager.MaxOffset = 100000 // default max offset is 1000000
-
-    // f.Pager.GetPage() == 2
-    // f.Pager.GetLimit() == 50
-    // f.Pager.GetOffset() == 50
-
-    q = q.Apply(f.Pager.Paginate)
-
-    return q, nil
-}
-
-var filter BookFilter
-filter.Pager.SetQuery(values)
-filter.AuthorID = 10
-
-var books []Book
-err := db.Model(&books).Apply(filter.Filters).Select()
-// SELECT * FROM books
-// WHERE b.author_id = 10
-// LIMIT 50 OFFSET 50
 ```
 
 ### Insert
