@@ -11,7 +11,8 @@ Models are defined using Go structs which are mapped to PostgreSQL tables. Expor
 | pg:"alias:alt_name"                            | Alternative column name.                           |
 | pg:",pk"                                       | Primary key. Multiple primary keys are supported.  |
 | pg:",nopk"                                     | Not a primary key.                                 |
-| pg:"default:now()"                             | Default value for the column.                      |
+| pg:"type:uuid"                                 | SQL type.                                          |
+| pg:"default:gen_random_uuid()"                 | Default value for the column.                      |
 | pg:",notnull"                                  | Adds `NOT NULL` SQL constraint.                    |
 | pg:",unique"                                   | Causes `CreateTable` to create unique constraint.  |
 | pg:",unique:group_name"                        | Same for a group of columns.                       |
@@ -19,7 +20,7 @@ Models are defined using Go structs which are mapped to PostgreSQL tables. Expor
 | pg:",array"                                    | Enables PostgreSQL array support.                  |
 | pg:",hstore"                                   | Enables PostgreSQL hstore support.                 |
 | pg:"composite:type_name"                       | Enables PostgreSQL composite support.              |
-| pg:", use_zero"                                | Disables marshaling Go zero values as SQL `NULL`. |
+| pg:",use_zero"                                 | Disables marshaling Go zero values as SQL `NULL`.  |
 | pg:",json_use_number"                          | Uses `json.Decoder.UseNumber` to decode JSON.      |
 | pg:"many2many:<join table name>"               | Adds a join expression.                            |
 | DeletedAt time.Time \`pg:",soft_delete"\`      | Enables soft deletes supports.                     |
