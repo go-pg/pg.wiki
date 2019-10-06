@@ -20,7 +20,7 @@ func (d dbLogger) BeforeQuery(c context.Context, q *pg.QueryEvent) (context.Cont
 
 func (d dbLogger) AfterQuery(c context.Context, q *pg.QueryEvent) error {
 	fmt.Println(q.FormattedQuery())
-	return c, nil
+	return nil
 }
 
 db := pg.Connect(&pg.Options{...})
