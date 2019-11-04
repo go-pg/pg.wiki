@@ -53,7 +53,7 @@ func init() {
 }
 ```
 
-Column name is derived from the struct field name by underscoring it, e.g. struct field `ParentId` gets column name `parent_id`. Default column name can be overridden using `sql` tag:
+Column name is derived from the struct field name by underscoring it, e.g. struct field `ParentId` gets column name `parent_id`. Default column name can be overridden using `pg` tag:
 
 ```go
 type Genre struct {
@@ -83,9 +83,9 @@ In order to use PostgreSQL array you have to add `pg:",array"` [tag to the struc
 
 In order to use PostgreSQL Hstore you have to add `pg:",hstore"` [tag to the struct field](https://godoc.org/github.com/go-pg/pg#example-DB-Model-HstoreStructTag) or use [pg.Hstore wrapper](https://godoc.org/github.com/go-pg/pg#example-Hstore).
 
-By default all columns except primary keys are nullable and go-pg marshals Go zero values (empty string, 0, zero time, empty map or slice) as SQL `NULL`. This behavior can be changed using `sql:",notnull"` tag.
+By default all columns except primary keys are nullable and go-pg marshals Go zero values (empty string, 0, zero time, empty map or slice) as SQL `NULL`. This behavior can be changed using `pg:",notnull"` tag.
 
-Default value for a column can be specified on SQL level using `sql:"default:now()"` tag.
+Default value for a column can be specified on SQL level using `pg:"default:now()"` tag.
 
 Please *note* that most struct tags in the following example have the same values as the defaults and are included only for demonstration purposes.
 
