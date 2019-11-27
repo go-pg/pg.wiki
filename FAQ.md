@@ -93,6 +93,22 @@ func NewDB() *pg.DB {
 }
 ```
 
+### How to get last inserted id?
+
+`LastInsertId` is a concept from MySQL world - PostgreSQL does not support it. Instead you should use `RETURNING` as described in details at [StackOverflow](https://stackoverflow.com/questions/2944297/postgresql-function-for-last-inserted-id):
+
+```go
+_, err := tx.QueryOne(record, "INSERT INTO test_table (x) VALUES ('x') RETURNING id", record)
+```
+
+or using ORM:
+
+```
+_, err := db.Model(&record).Returning("id").Update()
+```
+
+`DB.Insert` should automatically add `Returning` for you.
+
 ### Why go-pg?
 
 - No `rows.Close` to manually manage connections.
