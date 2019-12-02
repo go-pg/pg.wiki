@@ -107,7 +107,7 @@ or using ORM:
 _, err := db.Model(&record).Returning("id").Update()
 ```
 
-`DB.Insert` should automatically add `Returning` for you.
+go-pg automatically scans the returned data into the model just like with `SELECT id` query. `DB.Insert` should automatically add `Returning` for you.
 
 ### Why go-pg?
 
