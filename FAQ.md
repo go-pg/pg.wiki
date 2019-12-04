@@ -11,6 +11,12 @@ if err != nil {
 
 All Go zero values (zero, empty string, `false`, and `nil`) are marshaled as SQL `DEFAULT` which typically is stored as `NULL`. If you want to insert zero values as is please use `pg:",use_zero"` tag on the field.
 
+``` go
+type Item struct {
+	Available bool `pg:",use_zero"`
+}
+```
+
 ### How to view queries this library generates?
 
 You can setup query logger like this:
