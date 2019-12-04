@@ -16,6 +16,7 @@
   * [Executing custom queries](https://github.com/go-pg/pg/wiki/Writing-Queries#executing-custom-queries)
 * [FAQ](https://github.com/go-pg/pg/wiki/FAQ)
   * [How to check connection health?](https://github.com/go-pg/pg/wiki/FAQ#how-to-check-connection-health)
+  * [How to insert zero/false value?](https://github.com/go-pg/pg/wiki/FAQ#how-to-check-connection-health)
   * [How to view queries this library generates?](https://github.com/go-pg/pg/wiki/FAQ#how-to-view-queries-this-library-generates)
   * [How to connect to Google SQL using proxy?](https://github.com/go-pg/pg/wiki/FAQ#how-to-connect-to-google-cloud-sql-using-proxy)
   * [How to get last inserted id?](https://github.com/go-pg/pg/wiki/FAQ#how-to-get-last-inserted-id)
