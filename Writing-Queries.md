@@ -378,7 +378,7 @@ err := db.Model(book).Relation("Author._").Select()
 Join and select book author without selecting book:
 
 ```go
-err := db.Model(book).Column("_").Relation("Author").Select()
+err := db.Model(book).WherePK().Column("_").Relation("Author").Select()
 // SELECT "author"."id" AS "author__id", "author"."name" AS "author__name"
 // FROM "books"
 // LEFT JOIN "users" AS "author" ON "author"."id" = "book"."author_id"
