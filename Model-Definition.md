@@ -2,7 +2,7 @@ Models are defined using Go structs which are mapped to PostgreSQL tables. Expor
 
 | Tag                                            | Comment                                            |
 | ---------------------------------------------- | -------------------------------------------------- |
-| tableName struct{} \`sql:"table_name"\`         | Overrides default table name.                      |
+| tableName struct{} \`pg:"table_name"\`         | Overrides default table name.                      |
 | tableName struct{} \`pg:"alias:table_alias"\`  | Overrides default table alias name.                |
 | tableName struct{} \`pg:"select:view_name"\`   | Specifies view name to be used for SELECT queries. |
 | tableName struct{} \`pg:",discard_unknown_columns"\`                  | Ignore column if it's not defined on the table.    |
