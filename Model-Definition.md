@@ -43,12 +43,13 @@ type Genre struct {
 
 go-pg returns an error when it encounters unknown column which can be changed using `pg:",discard_unknown_columns"` tag on `tableName` struct field.
 
-You can also override default function that pluralizes struct name via:
+It is possible to override the function that pluralizes struct name.
+For example, this will derive singular table names instead:
 
 ```go
 func init() {
 	orm.SetTableNameInflector(func(s string) string {
-		return "myprefix_" + s
+		return s
 	})
 }
 ```
