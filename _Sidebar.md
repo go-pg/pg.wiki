@@ -1,3 +1,5 @@
+Docs are moving to https://pg.uptrace.dev/
+
 * [Model definition](https://github.com/go-pg/pg/wiki/Model-Definition)
 * [Model hooks](https://github.com/go-pg/pg/wiki/Model-Hooks)
 * [Writing queries](https://github.com/go-pg/pg/wiki/Writing-Queries)
