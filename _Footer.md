@@ -1,1 +1,1 @@
-Also please see [package examples](http://godoc.org/github.com/go-pg/pg#pkg-examples).
+Docs are moving to https://pg.uptrace.dev/
