@@ -1,3 +1,5 @@
+Moved to https://pg.uptrace.dev/faq.html
+
 ### How to check connection health?
 
 ```go
