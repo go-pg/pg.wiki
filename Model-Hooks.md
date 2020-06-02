@@ -1,3 +1,5 @@
+Moved to https://pg.uptrace.dev/hooks.html
+
 Models support optional hooks that are called before and after select, insert, update, and delete queries. Hook is called  for each model in a slice.
 
 Please note how we use [compile time check](https://medium.com/@matryer/golang-tip-compile-time-checks-to-ensure-your-type-satisfies-an-interface-c167afed3aae) `var _ orm.AfterScanHook = (*Book)(nil)` to ensure that type implements an interface.
