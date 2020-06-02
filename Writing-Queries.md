@@ -1,3 +1,5 @@
+Moved to https://pg.uptrace.dev/queries.html
+
 * [Placeholders](#placeholders)
 * [Select](#select)
 * [Join](#join)
