@@ -1,4 +1,4 @@
-Moved to https://pg.uptrace.dev/hooks.html
+Moved to https://pg.uptrace.dev/hooks/
 
 Models support optional hooks that are called before and after select, insert, update, and delete queries. Hook is called  for each model in a slice.
 
