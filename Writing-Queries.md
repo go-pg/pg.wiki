@@ -1,4 +1,4 @@
-Moved to https://pg.uptrace.dev/queries.html
+Moved to https://pg.uptrace.dev/queries/
 
 * [Placeholders](#placeholders)
 * [Select](#select)
