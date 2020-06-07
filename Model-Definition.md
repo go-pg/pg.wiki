@@ -1,4 +1,4 @@
-Moved to https://pg.uptrace.dev/models.html
+Moved to https://pg.uptrace.dev/models/
 
 Models are defined using Go structs which are mapped to PostgreSQL tables. Exported struct fields are mapped to table columns, unexported fields are ignored. go-pg recognizes following struct fields tags:
 
